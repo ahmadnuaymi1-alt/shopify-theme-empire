@@ -1,0 +1,56 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "static-footer",
+      "blocks": {
+        "1493171899575": {
+          "type": "social_accounts",
+          "settings": {}
+        },
+        "static-footer-0": {
+          "type": "menu",
+          "settings": {
+            "menu": "main-menu"
+          }
+        },
+        "1498182586280": {
+          "type": "menu",
+          "settings": {
+            "menu": "main-menu"
+          }
+        },
+        "1498182572847": {
+          "type": "menu",
+          "settings": {
+            "menu": "main-menu"
+          }
+        },
+        "static-footer-1": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Newsletter",
+            "text": "<p>Subscribe and get 10% off your first order!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "1493171899575",
+        "static-footer-0",
+        "1498182586280",
+        "1498182572847",
+        "static-footer-1"
+      ],
+      "settings": {
+        "payment_icons": true,
+        "show_locale_selector": false,
+        "show_currency_selector": true,
+        "additional_menu": "footer"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

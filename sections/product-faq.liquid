@@ -1,0 +1,370 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign subheading = section.settings.subheading
+  assign bg_color = section.settings.background_color
+  assign text_color = section.settings.text_color
+  assign pt = section.settings.padding_top
+  assign pb = section.settings.padding_bottom
+
+  assign q1 = section.settings.faq_q1
+  assign a1 = section.settings.faq_a1
+  assign q2 = section.settings.faq_q2
+  assign a2 = section.settings.faq_a2
+  assign q3 = section.settings.faq_q3
+  assign a3 = section.settings.faq_a3
+  assign q4 = section.settings.faq_q4
+  assign a4 = section.settings.faq_a4
+
+  assign has_faqs = false
+  if q1 != blank or q2 != blank or q3 != blank or q4 != blank
+    assign has_faqs = true
+  endif
+-%}
+
+{%- if has_faqs -%}
+<section
+  id="product-faq-{{ section.id }}"
+  class="product-faq"
+  style="
+    background-color: {{ bg_color }};
+    color: {{ text_color }};
+    padding-top: {{ pt }}px;
+    padding-bottom: {{ pb }}px;
+  "
+>
+  <div class="product-faq__container">
+    {%- if heading != blank -%}
+      <h2 class="product-faq__heading" style="color: {{ text_color }};">
+        {{ heading }}
+      </h2>
+    {%- endif -%}
+
+    {%- if subheading != blank -%}
+      <p class="product-faq__subheading" style="color: {{ text_color }};">
+        {{ subheading }}
+      </p>
+    {%- endif -%}
+
+    <div class="product-faq__list">
+      {%- comment -%} Metafield-wired Q&A pairs {%- endcomment -%}
+      {%- if q1 != blank -%}
+        <details class="product-faq__item">
+          <summary class="product-faq__question">
+            <span>{{ q1 }}</span>
+            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          {%- if a1 != blank -%}
+            <div class="product-faq__answer"><p>{{ a1 }}</p></div>
+          {%- endif -%}
+        </details>
+      {%- endif -%}
+
+      {%- if q2 != blank -%}
+        <details class="product-faq__item">
+          <summary class="product-faq__question">
+            <span>{{ q2 }}</span>
+            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          {%- if a2 != blank -%}
+            <div class="product-faq__answer"><p>{{ a2 }}</p></div>
+          {%- endif -%}
+        </details>
+      {%- endif -%}
+
+      {%- if q3 != blank -%}
+        <details class="product-faq__item">
+          <summary class="product-faq__question">
+            <span>{{ q3 }}</span>
+            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          {%- if a3 != blank -%}
+            <div class="product-faq__answer"><p>{{ a3 }}</p></div>
+          {%- endif -%}
+        </details>
+      {%- endif -%}
+
+      {%- if q4 != blank -%}
+        <details class="product-faq__item">
+          <summary class="product-faq__question">
+            <span>{{ q4 }}</span>
+            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          {%- if a4 != blank -%}
+            <div class="product-faq__answer"><p>{{ a4 }}</p></div>
+          {%- endif -%}
+        </details>
+      {%- endif -%}
+
+      {%- comment -%} Hardcoded fallback questions {%- endcomment -%}
+      <details class="product-faq__item">
+        <summary class="product-faq__question">
+          <span>How long does delivery take?</span>
+          <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="product-faq__answer">
+          <p>Orders are processed within 1 to 2 business days. Standard shipping takes 7 to 10 business days to arrive. You will receive a tracking number once your order ships.</p>
+        </div>
+      </details>
+
+      <details class="product-faq__item">
+        <summary class="product-faq__question">
+          <span>What is your return policy?</span>
+          <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="product-faq__answer">
+          <p>We accept returns within 30 days of delivery. Items must be unused and in their original packaging. Contact our support team to start the process.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  {%- comment -%} FAQPage JSON-LD for SEO {%- endcomment -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign faq_items = "" -%}
+        {%- if q1 != blank and a1 != blank -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q1 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a1 | json }}}}{%- endcapture -%}
+          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
+          {%- assign faq_items = faq_items | append: item -%}
+        {%- endif -%}
+        {%- if q2 != blank and a2 != blank -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q2 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a2 | json }}}}{%- endcapture -%}
+          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
+          {%- assign faq_items = faq_items | append: item -%}
+        {%- endif -%}
+        {%- if q3 != blank and a3 != blank -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q3 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a3 | json }}}}{%- endcapture -%}
+          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
+          {%- assign faq_items = faq_items | append: item -%}
+        {%- endif -%}
+        {%- if q4 != blank and a4 != blank -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q4 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a4 | json }}}}{%- endcapture -%}
+          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
+          {%- assign faq_items = faq_items | append: item -%}
+        {%- endif -%}
+        {%- capture hardcoded_1 -%}{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Orders are processed within 1 to 2 business days. Standard shipping takes 7 to 10 business days to arrive."}}{%- endcapture -%}
+        {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
+        {%- assign faq_items = faq_items | append: hardcoded_1 -%}
+        {%- capture hardcoded_2 -%}{"@type":"Question","name":"What is your return policy?","acceptedAnswer":{"@type":"Answer","text":"We accept returns within 30 days of delivery. Items must be unused and in their original packaging."}}{%- endcapture -%}
+        {%- assign faq_items = faq_items | append: "," | append: hardcoded_2 -%}
+        {{ faq_items }}
+      ]
+    }
+  </script>
+
+  <style>
+    .product-faq__container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .product-faq__heading {
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .product-faq__subheading {
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 15px;
+      text-align: center;
+      opacity: 0.7;
+      margin: 0 0 32px 0;
+    }
+
+    .product-faq__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-faq__item {
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .product-faq__item:first-child {
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .product-faq__question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      cursor: pointer;
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 15px;
+      font-weight: 600;
+      list-style: none;
+      gap: 16px;
+    }
+
+    .product-faq__question::-webkit-details-marker {
+      display: none;
+    }
+
+    .product-faq__chevron {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .product-faq__item[open] .product-faq__chevron {
+      transform: rotate(180deg);
+    }
+
+    .product-faq__answer {
+      padding: 0 0 18px 0;
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 15px;
+      line-height: 1.7;
+      opacity: 0.85;
+    }
+
+    .product-faq__answer p {
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .product-faq__heading {
+        font-size: 22px;
+      }
+
+      .product-faq__question {
+        font-size: 14px;
+        padding: 14px 0;
+      }
+
+      .product-faq__answer {
+        font-size: 14px;
+      }
+    }
+  </style>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "tag": "section",
+  "class": "section-product-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Find answers below or contact our support team."
+    },
+    {
+      "type": "header",
+      "content": "Question 1"
+    },
+    {
+      "type": "text",
+      "id": "faq_q1",
+      "label": "Question 1"
+    },
+    {
+      "type": "text",
+      "id": "faq_a1",
+      "label": "Answer 1"
+    },
+    {
+      "type": "header",
+      "content": "Question 2"
+    },
+    {
+      "type": "text",
+      "id": "faq_q2",
+      "label": "Question 2"
+    },
+    {
+      "type": "text",
+      "id": "faq_a2",
+      "label": "Answer 2"
+    },
+    {
+      "type": "header",
+      "content": "Question 3"
+    },
+    {
+      "type": "text",
+      "id": "faq_q3",
+      "label": "Question 3"
+    },
+    {
+      "type": "text",
+      "id": "faq_a3",
+      "label": "Answer 3"
+    },
+    {
+      "type": "header",
+      "content": "Question 4"
+    },
+    {
+      "type": "text",
+      "id": "faq_q4",
+      "label": "Question 4"
+    },
+    {
+      "type": "text",
+      "id": "faq_a4",
+      "label": "Answer 4"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

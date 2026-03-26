@@ -1,0 +1,325 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign bg_color = section.settings.background_color
+  assign text_color = section.settings.text_color
+  assign icon_color = section.settings.icon_color
+  assign cols = section.settings.columns_desktop
+  assign pt = section.settings.padding_top
+  assign pb = section.settings.padding_bottom
+
+  assign f1_h = section.settings.feature_1_header
+  assign f1_b = section.settings.feature_1_body
+  assign f2_h = section.settings.feature_2_header
+  assign f2_b = section.settings.feature_2_body
+  assign f3_h = section.settings.feature_3_header
+  assign f3_b = section.settings.feature_3_body
+  assign f4_h = section.settings.feature_4_header
+  assign f4_b = section.settings.feature_4_body
+  assign f5_h = section.settings.feature_5_header
+  assign f5_b = section.settings.feature_5_body
+  assign f6_h = section.settings.feature_6_header
+  assign f6_b = section.settings.feature_6_body
+
+  assign has_features = false
+  if f1_h != blank or f2_h != blank or f3_h != blank or f4_h != blank or f5_h != blank or f6_h != blank
+    assign has_features = true
+  endif
+-%}
+
+{%- if has_features -%}
+<section
+  id="product-features-{{ section.id }}"
+  class="product-features"
+  style="
+    background-color: {{ bg_color }};
+    color: {{ text_color }};
+    padding-top: {{ pt }}px;
+    padding-bottom: {{ pb }}px;
+  "
+>
+  <div class="product-features__container">
+    {%- if heading != blank -%}
+      <h2 class="product-features__heading" style="color: {{ text_color }};">
+        {{ heading }}
+      </h2>
+    {%- endif -%}
+
+    <div class="product-features__grid product-features__grid--{{ cols }}-col">
+      {%- assign features = "1,2,3,4,5,6" | split: "," -%}
+      {%- for i in features -%}
+        {%- case i -%}
+          {%- when "1" -%}{%- assign fh = f1_h -%}{%- assign fb = f1_b -%}
+          {%- when "2" -%}{%- assign fh = f2_h -%}{%- assign fb = f2_b -%}
+          {%- when "3" -%}{%- assign fh = f3_h -%}{%- assign fb = f3_b -%}
+          {%- when "4" -%}{%- assign fh = f4_h -%}{%- assign fb = f4_b -%}
+          {%- when "5" -%}{%- assign fh = f5_h -%}{%- assign fb = f5_b -%}
+          {%- when "6" -%}{%- assign fh = f6_h -%}{%- assign fb = f6_b -%}
+        {%- endcase -%}
+
+        {%- if fh != blank -%}
+          <div class="product-features__item">
+            <div class="product-features__icon" style="color: {{ icon_color }};">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <h3 class="product-features__item-heading" style="color: {{ text_color }};">
+              {{ fh }}
+            </h3>
+            {%- if fb != blank -%}
+              <p class="product-features__item-body" style="color: {{ text_color }};">
+                {{ fb }}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <style>
+    .product-features__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .product-features__heading {
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin: 0 0 40px 0;
+    }
+
+    .product-features__grid {
+      display: grid;
+      gap: 40px 32px;
+    }
+
+    .product-features__grid--3-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-features__grid--2-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-features__item {
+      text-align: center;
+    }
+
+    .product-features__icon {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .product-features__icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .product-features__item-heading {
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 8px 0;
+    }
+
+    .product-features__item-body {
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .product-features__grid--3-col,
+      .product-features__grid--2-col {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+      }
+
+      .product-features__heading {
+        font-size: 22px;
+        margin-bottom: 28px;
+      }
+
+      .product-features__item-body {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-features__grid--3-col,
+      .product-features__grid--2-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Features",
+  "tag": "section",
+  "class": "section-product-features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Product Highlights"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_header",
+      "label": "Feature 1 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_body",
+      "label": "Feature 1 Body"
+    },
+    {
+      "type": "header",
+      "content": "Feature 2"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_header",
+      "label": "Feature 2 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_body",
+      "label": "Feature 2 Body"
+    },
+    {
+      "type": "header",
+      "content": "Feature 3"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_header",
+      "label": "Feature 3 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_body",
+      "label": "Feature 3 Body"
+    },
+    {
+      "type": "header",
+      "content": "Feature 4"
+    },
+    {
+      "type": "text",
+      "id": "feature_4_header",
+      "label": "Feature 4 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_4_body",
+      "label": "Feature 4 Body"
+    },
+    {
+      "type": "header",
+      "content": "Feature 5"
+    },
+    {
+      "type": "text",
+      "id": "feature_5_header",
+      "label": "Feature 5 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_5_body",
+      "label": "Feature 5 Body"
+    },
+    {
+      "type": "header",
+      "content": "Feature 6"
+    },
+    {
+      "type": "text",
+      "id": "feature_6_header",
+      "label": "Feature 6 Header"
+    },
+    {
+      "type": "text",
+      "id": "feature_6_body",
+      "label": "Feature 6 Body"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop Columns",
+      "options": [
+        { "value": "2", "label": "2 Columns" },
+        { "value": "3", "label": "3 Columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#046e82"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Features"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

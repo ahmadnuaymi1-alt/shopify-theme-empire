@@ -1,0 +1,676 @@
+{
+  "sections": {
+    "dynamic_slideshow": {
+      "type": "dynamic-slideshow",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "title": "Everyday Celebrations",
+            "text": "Whether you're hosting a dinner party or a quiet night in for two",
+            "color": "#ffffff",
+            "link": "",
+            "text_alignment": "center",
+            "button_one_label": "Shop Bar",
+            "button_one_style": "primary",
+            "button_two_label": "Shop Kitchen",
+            "button_two_style": "secondary",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 13
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "title": "Cook a Five Star Meal",
+            "text": "Learn from the best culinary masters and become the next Top Chef!",
+            "color": "#1d1d1d",
+            "text_alignment": "left",
+            "button_one_label": "Shop Cookbooks",
+            "button_one_style": "primary",
+            "button_two_label": "",
+            "button_two_link": "",
+            "button_two_style": "primary",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 4
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "title": "Made to Last",
+            "text": "Introducing handmade pieces sure to spark a conversation",
+            "color": "#ffffff",
+            "link": "",
+            "text_alignment": "center",
+            "button_one_label": "Shop Gifts",
+            "button_one_style": "primary",
+            "button_two_label": "Shop Sale",
+            "button_two_style": "secondary",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "slide-4": {
+          "type": "slide",
+          "settings": {
+            "title": "Outdoor Oasis",
+            "text": "Grab everything you need to create the backyard of your dreams",
+            "color": "#1d1d1d",
+            "link": "",
+            "text_alignment": "left",
+            "button_one_label": "Shop Tools",
+            "button_one_style": "primary",
+            "button_two_label": "Shop Decor",
+            "button_two_style": "secondary",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "slide-2",
+        "slide-3",
+        "slide-4"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_duration": 9,
+        "slideshow_width": "full",
+        "slideshow_height": "medium",
+        "slideshow_height_mobile": "x-large",
+        "slideshow_text_below_image": false
+      }
+    },
+    "dynamic_highlights_banner": {
+      "type": "dynamic-highlights-banner",
+      "blocks": {
+        "highlight-1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "icon-delivery-cart",
+            "title": "Free Shipping",
+            "text": "<p>When you spend $50 or more</p>"
+          }
+        },
+        "highlight-2": {
+          "type": "highlight",
+          "settings": {
+            "icon": "icon-gift-card",
+            "title": "Gift Cards",
+            "text": "<p>For your loved ones in any amount</p>"
+          }
+        },
+        "highlight-3": {
+          "type": "highlight",
+          "settings": {
+            "icon": "icon-store",
+            "title": "Store Pickup",
+            "text": "<p>Pick your order up yourself, for free</p>"
+          }
+        },
+        "highlight-4": {
+          "type": "highlight",
+          "settings": {
+            "icon": "icon-discount",
+            "title": "Amazing Value",
+            "text": "<p>Offering brand new daily discounts</p>"
+          }
+        }
+      },
+      "block_order": [
+        "highlight-1",
+        "highlight-2",
+        "highlight-3",
+        "highlight-4"
+      ],
+      "settings": {
+        "section_spacing": true,
+        "section_width": "content-width",
+        "icon_layout": "center",
+        "color": "#1d1d1d",
+        "icon_color": "#046e82",
+        "background_color": "#ffffff",
+        "mobile_layout": "grid"
+      }
+    },
+    "926f1fd5-330d-442a-a12a-778922f6ad7a": {
+      "type": "dynamic-countdown-timer",
+      "disabled": true,
+      "settings": {
+        "section_height": "medium",
+        "countdown_year": "2023",
+        "countdown_month": "03",
+        "countdown_day": "28",
+        "countdown_hour": "09",
+        "countdown_minute": "30",
+        "countdown_timer_background": true,
+        "countdown_timer_complete": false,
+        "countdown_timer_message": "",
+        "title": "New Deals",
+        "text": "<p>Use this section to promote limited time offers and boost conversion.</p>",
+        "button_label": "Shop sale",
+        "button_style": "primary",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "product_card_background_color": "#f5f3ed"
+      }
+    },
+    "dynamic_promo_mosaic": {
+      "type": "dynamic-promo-mosaic",
+      "blocks": {
+        "promotion-1": {
+          "type": "promotion",
+          "settings": {
+            "title": "Freshen up your Kitchen",
+            "text": "Welcome the new season with updated cookware from Cuisine to help you thrive in the kitchen.",
+            "color": "#ffffff",
+            "button_text": "Shop Brand",
+            "button_style": "primary",
+            "show_overlay": true,
+            "background": "#000000",
+            "opacity": 20
+          }
+        },
+        "promotion-2": {
+          "type": "promotion",
+          "settings": {
+            "title": "Inspire Creativity",
+            "text": "Add some personality and warmth to your home office!",
+            "color": "#ffffff",
+            "button_text": "Shop All",
+            "button_style": "primary",
+            "show_overlay": true,
+            "background": "#000000",
+            "opacity": 20
+          }
+        },
+        "promotion-3": {
+          "type": "promotion",
+          "settings": {
+            "title": "Cook up a Storm",
+            "text": "Browse our quality pots & pans.",
+            "color": "#ffffff",
+            "button_text": "Shop All",
+            "button_style": "primary",
+            "show_overlay": true,
+            "background": "#000000",
+            "opacity": 20
+          }
+        },
+        "promotion-4": {
+          "type": "promotion",
+          "settings": {
+            "title": "Up to 50% off!",
+            "text": "Save big on home decor selections today.",
+            "color": "#ffffff",
+            "button_text": "Shop Sale",
+            "button_style": "primary",
+            "show_overlay": true,
+            "background": "#000000",
+            "opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "promotion-1",
+        "promotion-2",
+        "promotion-3",
+        "promotion-4"
+      ],
+      "settings": {
+        "title": "",
+        "section_height": "small",
+        "text_alignment": "top-left",
+        "maintain_aspect_ratio": true,
+        "compress_blocks": false
+      }
+    },
+    "dynamic_featured_collection": {
+      "type": "dynamic-featured-collection",
+      "blocks": {
+        "a26c1f25-0f89-43b8-b007-d8aeb9fdaec5": {
+          "type": "title_card",
+          "settings": {
+            "text_alignment": "center-center",
+            "pre_heading": "Seasonal Clearance Sale",
+            "heading": "Save up to 40%",
+            "text_color": "#ffffff",
+            "show_on_mobile": true,
+            "horizontal_size": "3",
+            "vertical_size": "2",
+            "enable_full_width_on_mobile": true,
+            "cta_label": "Shop Sale",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "a26c1f25-0f89-43b8-b007-d8aeb9fdaec5"
+      ],
+      "settings": {
+        "title": "Deals of the Week",
+        "layout": "grid",
+        "mobile_layout": "grid",
+        "product_count": 4,
+        "cta_label": "",
+        "cta_button_style": "primary"
+      }
+    },
+    "dynamic_featured_product": {
+      "type": "dynamic-featured-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "24728195-5847-46e2-9432-cb0ea670bbfd": {
+          "type": "inventory_status",
+          "settings": {
+            "inventory_display": "hidden",
+            "inventory_transfer_notice": true
+          }
+        },
+        "e900bde6-bc96-44b9-adf4-3487e9b25a24": {
+          "type": "form",
+          "settings": {
+            "enable_local_pickup": true
+          }
+        },
+        "view-product-link": {
+          "type": "view-product-link",
+          "settings": {
+            "text": "View full details"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "24728195-5847-46e2-9432-cb0ea670bbfd",
+        "e900bde6-bc96-44b9-adf4-3487e9b25a24",
+        "view-product-link"
+      ],
+      "settings": {
+        "gallery_aspect_ratio": "natural",
+        "gallery_image_crop": false,
+        "gallery_thumbnail_position": "left",
+        "gallery_video_autoplay": false,
+        "gallery_video_looping": true,
+        "gallery_hover_zoom": "replace"
+      }
+    },
+    "dynamic_promo_grid": {
+      "type": "dynamic-promo-grid",
+      "blocks": {
+        "promotion-1": {
+          "type": "promotion",
+          "settings": {
+            "title": "Gifts for Birthdays",
+            "text": "",
+            "color": "#ffffff",
+            "button_text": "",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "",
+            "opacity": 50
+          }
+        },
+        "promotion-2": {
+          "type": "promotion",
+          "settings": {
+            "title": "Outdoor Dining",
+            "text": "",
+            "color": "#ffffff",
+            "button_text": "",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "",
+            "opacity": 50
+          }
+        },
+        "promotion-3": {
+          "type": "promotion",
+          "settings": {
+            "title": "Glassware & Bar Tools",
+            "text": "",
+            "color": "#ffffff",
+            "button_text": "",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "",
+            "opacity": 50
+          }
+        },
+        "promotion-4": {
+          "type": "promotion",
+          "settings": {
+            "title": "Garden Accessories",
+            "text": "",
+            "color": "#ffffff",
+            "button_text": "",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "",
+            "opacity": 50
+          }
+        }
+      },
+      "block_order": [
+        "promotion-1",
+        "promotion-2",
+        "promotion-3",
+        "promotion-4"
+      ],
+      "settings": {
+        "title": "Trending Collections",
+        "section_height": "medium",
+        "section_columns": 4,
+        "text_alignment": "top-left"
+      }
+    },
+    "dynamic_collection_list": {
+      "type": "dynamic-collection-list",
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "title": ""
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "title": ""
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {
+            "title": ""
+          }
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {
+            "title": ""
+          }
+        },
+        "collection-5": {
+          "type": "collection",
+          "settings": {
+            "title": "Over 25% Off"
+          }
+        },
+        "collection-6": {
+          "type": "collection",
+          "settings": {
+            "title": "Explore More"
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-3",
+        "collection-4",
+        "collection-5",
+        "collection-6"
+      ],
+      "settings": {
+        "title": "Gifts by Price",
+        "thumbnail_columns_desktop": 6,
+        "thumbnail_columns_mobile": 2,
+        "image-crop": "circle",
+        "cta_label": "",
+        "cta_link": "",
+        "cta_button_style": "secondary"
+      }
+    },
+    "dynamic_shoppable_image": {
+      "type": "dynamic-shoppable-image",
+      "blocks": {
+        "hotspot-1": {
+          "type": "hotspot",
+          "settings": {
+            "x_axis": 24,
+            "y_axis": 79
+          }
+        },
+        "hotspot-2": {
+          "type": "hotspot",
+          "settings": {
+            "x_axis": 64,
+            "y_axis": 67
+          }
+        },
+        "hotspot-3": {
+          "type": "hotspot",
+          "settings": {
+            "x_axis": 61,
+            "y_axis": 5
+          }
+        },
+        "hotspot-4": {
+          "type": "hotspot",
+          "settings": {
+            "x_axis": 15,
+            "y_axis": 19
+          }
+        },
+        "hotspot-5": {
+          "type": "hotspot",
+          "settings": {
+            "x_axis": 87,
+            "y_axis": 48
+          }
+        }
+      },
+      "block_order": [
+        "hotspot-1",
+        "hotspot-2",
+        "hotspot-3",
+        "hotspot-4",
+        "hotspot-5"
+      ],
+      "settings": {
+        "title": "",
+        "image_width": "two-thirds",
+        "link_text": "Shop Product",
+        "textbox_title": "Shop Al Fresco Dining",
+        "textbox_subheading": "<p>When it comes to hosting your most ideal picnic, there are so many things to think about. From sauces to trays, we've got you covered.</p>",
+        "textbox_button_label": "Browse All",
+        "textbox_button_style": "primary",
+        "textbox_text_alignment": "center",
+        "textbox_text_position": "left"
+      }
+    },
+    "dynamic_featured_collection-2": {
+      "type": "dynamic-featured-collection",
+      "settings": {
+        "title": "",
+        "layout": "slideshow",
+        "mobile_layout": "slideshow",
+        "product_count": 9,
+        "cta_label": "",
+        "cta_button_style": "primary"
+      }
+    },
+    "dynamic_promo_grid-3": {
+      "type": "dynamic-promo-grid",
+      "blocks": {
+        "promotion-1": {
+          "type": "promotion",
+          "settings": {
+            "title": "Bonus Savings for Members",
+            "text": "Sign up today in order to unlock exclusive deals and special discounts.",
+            "color": "#1e1e1e",
+            "block_link": "https://empire-theme-supply.myshopify.com/account/login",
+            "button_text": "Learn More",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "",
+            "opacity": 50
+          }
+        }
+      },
+      "block_order": [
+        "promotion-1"
+      ],
+      "settings": {
+        "title": "Explore Ways To Save",
+        "section_height": "medium",
+        "section_columns": 1,
+        "text_alignment": "center-left"
+      }
+    },
+    "dynamic_promo_grid-2": {
+      "type": "dynamic-promo-grid",
+      "blocks": {
+        "promotion-1": {
+          "type": "promotion",
+          "settings": {
+            "title": "Warehouse Sale",
+            "text": "Our most anticipated sale of discontinued items has finally arrived! While supplies last.",
+            "color": "#ffffff",
+            "button_text": "Shop Sale",
+            "button_style": "secondary",
+            "show_overlay": false,
+            "background": "rgba(0,0,0,0)",
+            "opacity": 50
+          }
+        },
+        "promotion-2": {
+          "type": "promotion",
+          "settings": {
+            "title": "Open Box Deal",
+            "text": "Their return, your reward! Starting today, shop new exclusive products for less.",
+            "color": "#ffffff",
+            "button_text": "Save Now",
+            "button_style": "primary",
+            "show_overlay": false,
+            "background": "rgba(0,0,0,0)",
+            "opacity": 50
+          }
+        }
+      },
+      "block_order": [
+        "promotion-1",
+        "promotion-2"
+      ],
+      "settings": {
+        "title": "",
+        "section_height": "small",
+        "section_columns": 2,
+        "text_alignment": "center-left"
+      }
+    },
+    "dynamic_testimonials": {
+      "type": "dynamic-testimonials",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "4.5"
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "4"
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "5"
+          }
+        },
+        "testimonial-4": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "5"
+          }
+        },
+        "testimonial-5": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "4.5"
+          }
+        },
+        "testimonial-6": {
+          "type": "testimonial",
+          "settings": {
+            "star_rating": "4.5"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3",
+        "testimonial-4",
+        "testimonial-5",
+        "testimonial-6"
+      ],
+      "settings": {
+        "title": "What is everyone saying?",
+        "image_crop": "circle",
+        "text_size": "large"
+      }
+    },
+    "dynamic_blog_posts": {
+      "type": "dynamic-blog-posts",
+      "settings": {
+        "title": "Getting Inspiration",
+        "blog": "blog-2",
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true
+      }
+    },
+    "dynamic_search": {
+      "type": "dynamic-search",
+      "settings": {
+        "title": "Search our catalog",
+        "text": "<p>Enter a keyword and quickly find exactly what you're searching for</p>",
+        "placeholder": "Looking for something specific?",
+        "filter_search_by": "disabled",
+        "enable_live_search": false,
+        "enable_live_search_images": false,
+        "show-overlay": false,
+        "color": "#ffffff",
+        "background": "#000000",
+        "opacity": 50
+      }
+    }
+  },
+  "order": [
+    "dynamic_slideshow",
+    "dynamic_highlights_banner",
+    "926f1fd5-330d-442a-a12a-778922f6ad7a",
+    "dynamic_promo_mosaic",
+    "dynamic_featured_collection",
+    "dynamic_featured_product",
+    "dynamic_promo_grid",
+    "dynamic_collection_list",
+    "dynamic_shoppable_image",
+    "dynamic_featured_collection-2",
+    "dynamic_promo_grid-3",
+    "dynamic_promo_grid-2",
+    "dynamic_testimonials",
+    "dynamic_blog_posts",
+    "dynamic_search"
+  ]
+}
