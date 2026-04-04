@@ -19,6 +19,58 @@
   assign q4 = section.settings.faq_q4
   assign a4 = section.settings.faq_a4
 
+  comment
+    Fallback to product metafields if section settings are empty
+  endcomment
+  if q1 == blank or q1 == '<p></p>'
+    assign mf = product.metafields.custom.faq_q1.value
+    if mf != blank
+      assign q1 = mf
+    endif
+  endif
+  if a1 == blank or a1 == '<p></p>'
+    assign mf = product.metafields.custom.faq_a1.value
+    if mf != blank
+      assign a1 = mf
+    endif
+  endif
+  if q2 == blank or q2 == '<p></p>'
+    assign mf = product.metafields.custom.faq_q2.value
+    if mf != blank
+      assign q2 = mf
+    endif
+  endif
+  if a2 == blank or a2 == '<p></p>'
+    assign mf = product.metafields.custom.faq_a2.value
+    if mf != blank
+      assign a2 = mf
+    endif
+  endif
+  if q3 == blank or q3 == '<p></p>'
+    assign mf = product.metafields.custom.faq_q3.value
+    if mf != blank
+      assign q3 = mf
+    endif
+  endif
+  if a3 == blank or a3 == '<p></p>'
+    assign mf = product.metafields.custom.faq_a3.value
+    if mf != blank
+      assign a3 = mf
+    endif
+  endif
+  if q4 == blank or q4 == '<p></p>'
+    assign mf = product.metafields.custom.faq_q4.value
+    if mf != blank
+      assign q4 = mf
+    endif
+  endif
+  if a4 == blank or a4 == '<p></p>'
+    assign mf = product.metafields.custom.faq_a4.value
+    if mf != blank
+      assign a4 = mf
+    endif
+  endif
+
   assign has_faqs = false
   if q1 != blank or q2 != blank or q3 != blank or q4 != blank
     assign has_faqs = true

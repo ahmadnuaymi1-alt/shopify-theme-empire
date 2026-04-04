@@ -3,6 +3,36 @@
   assign body = section.settings.body
   assign image = section.settings.image
   assign image_position = section.settings.image_position
+
+  comment
+    Fallback to product metafields if section settings are empty
+  endcomment
+  if heading == blank or heading == '<p></p>'
+    assign mf_heading = product.metafields.custom.image_with_text_header.value
+    if mf_heading != blank
+      capture heading
+        echo '<p>'
+        echo mf_heading
+        echo '</p>'
+      endcapture
+    endif
+  endif
+  if body == blank or body == '<p></p>'
+    assign mf_body = product.metafields.custom.image_with_text_body.value
+    if mf_body != blank
+      capture body
+        echo '<p>'
+        echo mf_body
+        echo '</p>'
+      endcapture
+    endif
+  endif
+  if image == blank
+    assign mf_image = product.metafields.custom.image_for_image_text_section_1.value
+    if mf_image != blank
+      assign image = mf_image
+    endif
+  endif
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
   assign heading_color = section.settings.heading_color
