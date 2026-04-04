@@ -1,251 +1,275 @@
 {%- liquid
-  assign heading = section.settings.heading
-  assign body = section.settings.body
-  assign image = section.settings.image
-  assign image_position = section.settings.image_position
-
-  if image == blank
-    assign fb = section.settings.image_fallback
-    if fb != 'none' and product != blank
-      assign fb_idx = fb | plus: 0
-      assign image = product.images[fb_idx]
+  assign has_image = false
+  if section.settings.image != blank
+    assign has_image = true
+  elsif section.settings.image_fallback != 'none' and product != blank
+    assign fi = section.settings.image_fallback | plus: 0
+    assign fallback_img = product.images[fi]
+    if fallback_img != blank
+      assign has_image = true
     endif
   endif
-
-  assign bg_color = section.settings.background_color
-  assign text_color = section.settings.text_color
-  assign heading_color = section.settings.heading_color
-  assign accent_color = section.settings.accent_color
-  assign pt = section.settings.padding_top
-  assign pb = section.settings.padding_bottom
-  assign border_radius = section.settings.image_border_radius
-  assign image_shadow = section.settings.image_shadow
-  assign img_width = section.settings.image_width
-  assign img_max_height = section.settings.image_max_height
-  assign img_text_gap = section.settings.image_text_gap
-  assign text_align = section.settings.text_alignment
-  assign text_pos = section.settings.text_position
-  assign heading_size = section.settings.heading_font_size
-  assign body_size = section.settings.body_font_size
 -%}
 
-{%- if heading != blank or body != blank or image != blank -%}
-<section
-  id="product-iwt-{{ section.id }}"
-  class="product-iwt"
-  style="
-    --iwt-bg: {{ bg_color }};
-    --iwt-text: {{ text_color }};
-    --iwt-heading: {{ heading_color }};
-    --iwt-accent: {{ accent_color }};
-    --iwt-radius: {{ border_radius }}px;
-    --iwt-pt: {{ pt }}px;
-    --iwt-pb: {{ pb }}px;
-    --iwt-gap: {{ img_text_gap }}px;
-  "
->
+{%- if has_image or section.blocks.size > 0 -%}
   <style>
-    #product-iwt-{{ section.id }} {
-      background-color: var(--iwt-bg);
-      color: var(--iwt-text);
-      padding-top: var(--iwt-pt);
-      padding-bottom: var(--iwt-pb);
+    #shopify-section-{{ section.id }} .product-iwt-section {
+      background-color: {{ section.settings.background_color }};
+      color: {{ section.settings.text_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
       width: 100%;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__container {
+    #shopify-section-{{ section.id }} .image-with-text {
       max-width: 1600px;
       margin: 0 auto;
       padding: 0 24px;
       display: grid !important;
-      grid-template-columns: {{ img_width }}px 1fr !important;
-      align-items: {{ text_pos }};
-      gap: var(--iwt-gap);
+      grid-template-columns: 1fr !important;
+      gap: {{ section.settings.image_text_gap }}px;
+      overflow: visible;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__container--reverse {
-      grid-template-columns: 1fr {{ img_width }}px !important;
+    #shopify-section-{{ section.id }} .product-iwt-image {
+      padding-top: {{ section.settings.image_padding_top }}px;
+      padding-right: {{ section.settings.image_padding_right }}px;
+      padding-bottom: {{ section.settings.image_padding_bottom }}px;
+      padding-left: {{ section.settings.image_padding_left }}px;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
-      order: 2;
-    }
-
-    #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__content {
-      order: 1;
-    }
-
-    #product-iwt-{{ section.id }} .product-iwt__media {
-      position: relative !important;
-      overflow: hidden !important;
-      border-radius: var(--iwt-radius) !important;
-      {%- if image_shadow != 'none' -%}
-        box-shadow: {{ image_shadow }} !important;
+    #shopify-section-{{ section.id }} .product-iwt-image > :is(svg, img) {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: {{ section.settings.image_max_height }}px !important;
+      height: auto !important;
+      object-fit: cover !important;
+      display: block !important;
+      border-radius: {{ section.settings.image_border_radius }}px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      {%- if section.settings.image_shadow != 'none' -%}
+        box-shadow: {{ section.settings.image_shadow }} !important;
       {%- endif -%}
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__media > img,
-    #product-iwt-{{ section.id }} .product-iwt__media > svg {
-      width: 100% !important;
-      max-width: 100% !important;
-      max-height: {{ img_max_height }}px !important;
-      height: auto !important;
-      display: block !important;
-      object-fit: cover !important;
-      border-radius: var(--iwt-radius) !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    #shopify-section-{{ section.id }} .image-with-text--reverse > .product-iwt-image {
+      order: 9999;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__content {
+    #shopify-section-{{ section.id }} .product-iwt-content {
       display: flex;
       flex-direction: column;
       gap: 0;
-      text-align: {{ text_align }};
+      text-align: {{ section.settings.text_alignment }};
+      max-width: {% if section.settings.content_width == 'sm' %}430px{% elsif section.settings.content_width == 'md' %}780px{% else %}100%{% endif %};
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__accent-bar {
+    #shopify-section-{{ section.id }} .product-iwt-content .product-iwt-accent {
       width: 48px;
       height: 3px;
-      background-color: var(--iwt-accent);
+      background-color: {{ section.settings.accent_color }};
       margin-bottom: 20px;
       border-radius: 2px;
-      {%- if text_align == 'center' -%}
+      {%- if section.settings.text_alignment == 'center' -%}
         margin-left: auto;
         margin-right: auto;
-      {%- elsif text_align == 'right' -%}
+      {%- elsif section.settings.text_alignment == 'end' or section.settings.text_alignment == 'right' -%}
         margin-left: auto;
       {%- endif -%}
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__heading {
-      color: var(--iwt-heading);
+    #shopify-section-{{ section.id }} .product-iwt-heading {
+      color: {{ section.settings.heading_color }};
       font-family: var(--font-heading, Montserrat, sans-serif);
-      font-size: {{ heading_size }}px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.25;
       margin: 0 0 24px 0;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__heading p {
-      margin: 0;
-    }
-
-    #product-iwt-{{ section.id }} .product-iwt__body {
-      color: var(--iwt-text);
+    #shopify-section-{{ section.id }} .product-iwt-richtext {
+      color: {{ section.settings.text_color }};
       font-family: var(--font-body, 'Nunito Sans', sans-serif);
-      font-size: {{ body_size }}px;
       line-height: 1.75;
       margin: 0;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__body p {
+    #shopify-section-{{ section.id }} .product-iwt-richtext p {
       margin: 0 0 14px 0;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__body p:last-child {
+    #shopify-section-{{ section.id }} .product-iwt-richtext p:last-child {
       margin-bottom: 0;
     }
 
-    @media (max-width: 768px) {
-      #product-iwt-{{ section.id }} .product-iwt__container,
-      #product-iwt-{{ section.id }} .product-iwt__container--reverse {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
+    #shopify-section-{{ section.id }} .product-iwt-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
 
-      #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
+    #shopify-section-{{ section.id }} .product-iwt-button:hover {
+      opacity: 0.85;
+    }
+
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .image-with-text {
+        grid-template-columns: {{ section.settings.image_width }}fr {{ 100 | minus: section.settings.image_width }}fr !important;
+        align-items: {{ section.settings.text_position }};
+      }
+      #shopify-section-{{ section.id }} .image-with-text--reverse {
+        grid-template-columns: {{ 100 | minus: section.settings.image_width }}fr {{ section.settings.image_width }}fr !important;
+      }
+      #shopify-section-{{ section.id }} .product-iwt-read-more {
+        display: none;
+      }
+    }
+
+    @media screen and (max-width: 699px) {
+      #shopify-section-{{ section.id }} .image-with-text--reverse > .product-iwt-image {
         order: -1;
       }
-
-      #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__content {
-        order: unset;
+      #shopify-section-{{ section.id }} .product-iwt-image {
+        padding-left: 1rem;
+        padding-right: 1rem;
       }
-
-      #product-iwt-{{ section.id }} .product-iwt__content {
+      #shopify-section-{{ section.id }} .product-iwt-image > :is(svg, img) {
+        border-radius: {{ section.settings.image_border_radius | default: 12 | at_least: 8 }}px !important;
+      }
+      #shopify-section-{{ section.id }} .product-iwt-content {
         text-align: center;
+        max-width: 100%;
       }
-
-      #product-iwt-{{ section.id }} .product-iwt__accent-bar {
+      #shopify-section-{{ section.id }} .product-iwt-content .product-iwt-accent {
         margin-left: auto;
         margin-right: auto;
       }
-
-      #product-iwt-{{ section.id }} .product-iwt__heading {
-        font-size: {{ heading_size | minus: 6 }}px;
-      }
-
-      #product-iwt-{{ section.id }} .product-iwt__body {
-        font-size: {{ body_size | minus: 1 }}px;
-      }
-
-      #product-iwt-{{ section.id }} .product-iwt__media {
-        order: -1;
-      }
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'heading' -%}
+          #shopify-section-{{ section.id }} .product-iwt-block-{{ block.id }} {
+            font-size: {{ block.settings.mobile_font_size }}px !important;
+          }
+        {%- endif -%}
+        {%- if block.type == 'richtext' -%}
+          #shopify-section-{{ section.id }} .product-iwt-block-{{ block.id }} {
+            font-size: {{ block.settings.mobile_font_size }}px !important;
+          }
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if section.settings.mobile_collapse_text -%}
+        #shopify-section-{{ section.id }} .product-iwt-richtext {
+          display: -webkit-box;
+          -webkit-line-clamp: {{ section.settings.mobile_text_lines }};
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        #shopify-section-{{ section.id }} .product-iwt-richtext.is-expanded {
+          display: block;
+          -webkit-line-clamp: unset;
+          overflow: visible;
+        }
+        #shopify-section-{{ section.id }} .product-iwt-read-more {
+          display: inline-block;
+          margin-top: 0.5rem;
+          font-size: 0.875rem;
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      {%- else -%}
+        #shopify-section-{{ section.id }} .product-iwt-read-more {
+          display: none;
+        }
+      {%- endif -%}
     }
   </style>
 
-  <div class="product-iwt__container{% if image_position == 'right' %} product-iwt__container--reverse{% endif %}">
-    {%- if image != blank -%}
-      <div class="product-iwt__media">
-        <img
-          src="{{ image | image_url: width: 900 }}"
-          srcset="
-            {{ image | image_url: width: 400 }} 400w,
-            {{ image | image_url: width: 600 }} 600w,
-            {{ image | image_url: width: 900 }} 900w,
-            {{ image | image_url: width: 1200 }} 1200w
-          "
-          sizes="(max-width: 768px) 100vw, 50vw"
-          alt="{{ image.alt | escape }}"
-          loading="lazy"
-          width="{{ image.width }}"
-          height="{{ image.height }}"
-        />
+  <div class="product-iwt-section">
+    <div class="image-with-text {% if section.settings.image_position == 'end' or section.settings.image_position == 'right' %}image-with-text--reverse{% endif %}">
+      <div class="product-iwt-image">
+        {%- if section.settings.image != blank -%}
+          {%- assign sizes = '(max-width: 699px) 100vw, 50vw' -%}
+          {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy' -}}
+        {%- elsif section.settings.image_fallback != 'none' and product != blank -%}
+          {%- assign fi = section.settings.image_fallback | plus: 0 -%}
+          {%- assign fallback_img = product.images[fi] -%}
+          {%- if fallback_img != blank -%}
+            {%- assign sizes = '(max-width: 699px) 100vw, 50vw' -%}
+            {{- fallback_img | image_url: width: fallback_img.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy' -}}
+          {%- else -%}
+            {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
+          {%- endif -%}
+        {%- else -%}
+          {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
+        {%- endif -%}
       </div>
-    {%- endif -%}
 
-    <div class="product-iwt__content">
-      <div class="product-iwt__accent-bar"></div>
+      <div class="product-iwt-content">
+        <div class="product-iwt-accent"></div>
 
-      {%- if heading != blank -%}
-        <div class="product-iwt__heading">
-          {{ heading }}
-        </div>
-      {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'subheading' -%}
+              {%- if block.settings.text != blank -%}
+                <p class="product-iwt-subheading" style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; margin: 0 0 12px 0;" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+              {%- endif -%}
 
-      {%- if body != blank -%}
-        <div class="product-iwt__body">
-          {{ body }}
-        </div>
-      {%- endif -%}
+            {%- when 'heading' -%}
+              {%- if block.settings.text != blank -%}
+                <p class="product-iwt-heading product-iwt-block-{{ block.id }}" style="font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+              {%- endif -%}
+
+            {%- when 'richtext' -%}
+              {%- if block.settings.content != blank -%}
+                <div class="product-iwt-richtext product-iwt-block-{{ block.id }}" style="font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>
+                  {{- block.settings.content -}}
+                </div>
+                <button type="button" class="product-iwt-read-more" onclick="this.previousElementSibling.classList.toggle('is-expanded');this.textContent=this.previousElementSibling.classList.contains('is-expanded')?'Read less':'Read more'">Read more</button>
+              {%- endif -%}
+
+            {%- when 'button' -%}
+              {%- if block.settings.text != blank -%}
+                <a
+                  href="{{ block.settings.url }}"
+                  class="product-iwt-button"
+                  style="
+                    {%- if block.settings.style == 'solid' -%}
+                      background-color: {{ block.settings.background | default: section.settings.accent_color }};
+                      color: {{ block.settings.text_color | default: '#ffffff' }};
+                      border: none;
+                    {%- else -%}
+                      background-color: transparent;
+                      color: {{ block.settings.background | default: section.settings.accent_color }};
+                      border: 2px solid {{ block.settings.background | default: section.settings.accent_color }};
+                    {%- endif -%}
+                  "
+                  {{ block.shopify_attributes }}
+                >{{ block.settings.text }}</a>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
     </div>
   </div>
-</section>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "Product Image with Text",
-  "tag": "section",
   "class": "section-product-image-with-text",
+  "tag": "section",
+  "max_blocks": 6,
   "settings": [
     {
       "type": "header",
-      "content": "Content"
-    },
-    {
-      "type": "richtext",
-      "id": "heading",
-      "label": "Heading",
-      "default": "<p>About This Product</p>"
-    },
-    {
-      "type": "richtext",
-      "id": "body",
-      "label": "Body Text",
-      "default": "<p>Add a description about this product. This field supports dynamic sources from product metafields.</p>"
+      "content": "Image"
     },
     {
       "type": "image_picker",
@@ -256,7 +280,7 @@
       "type": "select",
       "id": "image_fallback",
       "label": "Fallback to product image",
-      "info": "If no image is selected above, use a product image instead.",
+      "info": "If no image is selected above, use this product image instead.",
       "default": "none",
       "options": [
         { "value": "none", "label": "None" },
@@ -268,105 +292,127 @@
       ]
     },
     {
-      "type": "select",
-      "id": "image_position",
-      "label": "Image Position",
-      "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "right", "label": "Right" }
-      ],
-      "default": "right"
-    },
-    {
-      "type": "header",
-      "content": "Image Style"
-    },
-    {
-      "type": "range",
-      "id": "image_width",
-      "label": "Image Width",
-      "min": 200,
-      "max": 800,
-      "step": 20,
-      "unit": "px",
-      "default": 500
-    },
-    {
       "type": "range",
       "id": "image_max_height",
-      "label": "Image Max Height",
-      "info": "Caps how tall the image can be. Set to 800 for no limit. Image always keeps its ratio.",
       "min": 200,
       "max": 800,
       "step": 20,
       "unit": "px",
+      "label": "Image max height",
+      "info": "Limits how tall the image can be. Set to 800 for no limit.",
       "default": 800
     },
     {
+      "type": "header",
+      "content": "Image padding"
+    },
+    {
       "type": "range",
-      "id": "image_border_radius",
-      "label": "Image Border Radius",
+      "id": "image_padding_top",
       "min": 0,
-      "max": 24,
-      "step": 2,
+      "max": 80,
+      "step": 4,
       "unit": "px",
-      "default": 8
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_right",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding right",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_left",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding left",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Image effects"
     },
     {
       "type": "select",
       "id": "image_shadow",
-      "label": "Image Shadow",
+      "label": "Image shadow",
+      "default": "0 0 8px 2px rgba(0,0,0,0.08)",
       "options": [
         { "value": "none", "label": "None" },
-        { "value": "0 2px 8px rgba(0,0,0,0.08)", "label": "Subtle" },
-        { "value": "0 4px 16px rgba(0,0,0,0.12)", "label": "Medium" },
-        { "value": "0 8px 24px rgba(0,0,0,0.16)", "label": "Strong" }
-      ],
-      "default": "0 2px 8px rgba(0,0,0,0.08)"
-    },
-    {
-      "type": "header",
-      "content": "Typography"
+        { "value": "0 0 8px 2px rgba(0,0,0,0.08)", "label": "Subtle" },
+        { "value": "0 0 16px 4px rgba(0,0,0,0.12)", "label": "Medium" },
+        { "value": "0 0 24px 6px rgba(0,0,0,0.16)", "label": "Strong" },
+        { "value": "0 0 32px 8px rgba(0,0,0,0.22)", "label": "Extra strong" }
+      ]
     },
     {
       "type": "range",
-      "id": "heading_font_size",
-      "label": "Heading Font Size",
-      "min": 16,
-      "max": 48,
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 32,
       "step": 2,
       "unit": "px",
-      "default": 30
-    },
-    {
-      "type": "range",
-      "id": "body_font_size",
-      "label": "Body Font Size",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "default": 16
+      "label": "Image border radius",
+      "default": 8
     },
     {
       "type": "header",
       "content": "Layout"
     },
     {
+      "type": "range",
+      "id": "image_width",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "label": "Image width (desktop)",
+      "info": "Percentage of section width the image takes. Text fills the rest.",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "end"
+    },
+    {
       "type": "select",
       "id": "text_alignment",
-      "label": "Text Alignment",
+      "label": "Text alignment",
       "options": [
-        { "value": "left", "label": "Left" },
+        { "value": "start", "label": "Left" },
         { "value": "center", "label": "Center" },
-        { "value": "right", "label": "Right" }
+        { "value": "end", "label": "Right" }
       ],
-      "default": "left"
+      "default": "start"
     },
     {
       "type": "select",
       "id": "text_position",
-      "label": "Text Vertical Position",
+      "label": "Text vertical position",
       "options": [
         { "value": "start", "label": "Top" },
         { "value": "center", "label": "Center" },
@@ -377,12 +423,23 @@
     {
       "type": "range",
       "id": "image_text_gap",
-      "label": "Gap Between Image and Text",
       "min": 0,
       "max": 120,
       "step": 4,
       "unit": "px",
+      "label": "Gap between image and text",
       "default": 60
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "options": [
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" }
+      ],
+      "default": "lg"
     },
     {
       "type": "header",
@@ -414,6 +471,27 @@
     },
     {
       "type": "header",
+      "content": "Mobile settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_collapse_text",
+      "label": "Collapse text on mobile",
+      "info": "Shows a 'Read more' button on mobile when text is long.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_lines",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "label": "Visible lines before collapse",
+      "info": "Number of text lines shown before 'Read more' on mobile.",
+      "default": 4
+    },
+    {
+      "type": "header",
       "content": "Spacing"
     },
     {
@@ -437,9 +515,128 @@
       "default": 60
     }
   ],
+  "blocks": [
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Subheading"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Heading"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 12,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "label": "Font size",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "min": 12,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "label": "Mobile font size",
+          "default": 24
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your product.</p>"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "Mobile font size",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "outline", "label": "Outline" },
+            { "value": "solid", "label": "Solid" }
+          ],
+          "default": "solid"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Product Image with Text"
+      "name": "Product Image with Text",
+      "blocks": [
+        { "type": "heading", "settings": { "text": "About This Product" } },
+        { "type": "richtext" }
+      ]
     }
   ],
   "templates": ["product"]

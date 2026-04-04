@@ -111,18 +111,34 @@
     },
     "image_with_text": {
       "type": "product-image-with-text",
+      "blocks": {
+        "iwt_heading": {
+          "type": "heading",
+          "settings": {
+            "text": "{{ product.metafields.custom.image_with_text_header.value }}",
+            "font_size": 30,
+            "mobile_font_size": 24
+          }
+        },
+        "iwt_body": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.image_with_text_body.value }}</p>",
+            "font_size": 16,
+            "mobile_font_size": 14
+          }
+        }
+      },
+      "block_order": ["iwt_heading", "iwt_body"],
       "settings": {
-        "heading": "<p>{{ product.metafields.custom.image_with_text_header.value }}</p>",
-        "body": "<p>{{ product.metafields.custom.image_with_text_body.value }}</p>",
         "image_fallback": "1",
-        "image_position": "right",
-        "image_width": 500,
+        "image_position": "end",
+        "image_width": 50,
         "image_max_height": 800,
-        "heading_font_size": 30,
-        "body_font_size": 16,
         "image_text_gap": 60,
-        "text_alignment": "left",
+        "text_alignment": "start",
         "text_position": "center",
+        "content_width": "lg",
         "background_color": "#f5f3ed",
         "text_color": "#1d1d1d",
         "heading_color": "#1B4965",
