@@ -1,0 +1,221 @@
+{%- liquid
+  assign icon_color = section.settings.icon_color
+  assign title_size = section.settings.title_size
+  assign desc_size = section.settings.desc_size
+  assign divider_color = section.settings.divider_color
+-%}
+
+{%- assign tb_uid = 'tb-' | append: section.id -%}
+
+<style>
+  #{{ tb_uid }} {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+  #{{ tb_uid }} .tb-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    flex: 1 1 0;
+    text-align: center;
+    padding-inline: 0.5rem;
+    border-inline-end: 1px solid {{ divider_color }};
+  }
+  #{{ tb_uid }} .tb-cell:last-child {
+    border-inline-end: none;
+  }
+  #{{ tb_uid }} .tb-cell__icon {
+    flex-shrink: 0;
+    margin-block-end: 0.15rem;
+    color: {{ icon_color }};
+  }
+  #{{ tb_uid }} .tb-cell__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  #{{ tb_uid }} .tb-cell__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  #{{ tb_uid }} .tb-cell__title {
+    font-size: {{ title_size }}px;
+    font-weight: 600;
+    color: inherit;
+    line-height: 1.2;
+  }
+  #{{ tb_uid }} .tb-cell__desc {
+    font-size: {{ desc_size }}px;
+    color: inherit;
+    opacity: 0.55;
+    line-height: 1.2;
+  }
+  @media (max-width: 480px) {
+    #{{ tb_uid }} .tb-cell__title { font-size: {{ title_size | minus: 2 }}px; }
+    #{{ tb_uid }} .tb-cell__desc { font-size: {{ desc_size | minus: 1 }}px; }
+    #{{ tb_uid }} .tb-cell__icon svg { width: 22px; height: 22px; }
+  }
+</style>
+
+<div id="{{ tb_uid }}">
+  {%- for block in section.blocks -%}
+    {%- if block.settings.title != blank -%}
+      <div class="tb-cell" {{ block.shopify_attributes }}>
+        <span class="tb-cell__icon">
+          {%- case block.settings.icon -%}
+            {%- when 'truck' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23.25 13.5V6a1.5 1.5 0 0 0-1.5-1.5h-12A1.5 1.5 0 0 0 8.25 6v6m0 0V6h-3a4.5 4.5 0 0 0-4.5 4.5v6a1.5 1.5 0 0 0 1.5 1.5H3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="17.25" r="2.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="17.25" r="2.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18h3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'refresh' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m1.25 15.08 2.207-3.384 3.385 2.206" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.13 2.5a9.525 9.525 0 1 1 0 19.049 9.68 9.68 0 0 1-9.673-9.853" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'clock' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14.25" r="9" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 7.5 1.875-1.875M19.5 5.25l.75.75M12 5.25V.75m2.25 0h-4.5M12 15l-3.75-4.151" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'chat' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12.75 15.75h3v4.5l4.5-4.5h1.494c.832 0 1.506-.674 1.506-1.506V2.25a1.5 1.5 0 0 0-1.5-1.5h-12a1.5 1.5 0 0 0-1.5 1.5v4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.75" cy="13.125" r="3.375" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.75 23.25a6.054 6.054 0 0 0-12 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'shield' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.25 4.5 12 .75 3.75 4.5v6.384c0 5.16 3.18 9.768 8.25 11.366 5.07-1.598 8.25-6.206 8.25-11.366V4.5Z" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.25 12 2.5 2.5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'check' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.25" stroke-linecap="round" stroke-linejoin="round"/><path d="m6.75 12.75 3 3 7.5-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'star' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m12 .75 3.614 7.322 8.078 1.174-5.846 5.698 1.38 8.041L12 19.087l-7.226 3.898 1.38-8.04L.308 9.246l8.078-1.175Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'lock' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3.75" y="10.5" width="16.5" height="12" rx="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10.5V6a4.5 4.5 0 1 1 9 0v4.5M12 15v3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'gift' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M.75 8.25h22.5v4.5H.75zM1.5 12.75h21v9.75a.75.75 0 0 1-.75.75H2.25a.75.75 0 0 1-.75-.75v-9.75ZM12 8.25v15" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.25S12 3 8.25 3C6.59 3 5.25 4.007 5.25 5.25S6.59 8.25 8.25 8.25H12Zm0 0S12 3 15.75 3C17.41 3 18.75 4.007 18.75 5.25S17.41 8.25 15.75 8.25H12Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'heart' -%}
+              <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21.35S1.5 14.25 1.5 7.64A5.08 5.08 0 0 1 6.5 2.5c2.04 0 3.9 1.13 4.82 2.84L12 6.48l.68-1.14A5.4 5.4 0 0 1 17.5 2.5a5.08 5.08 0 0 1 5 5.14C22.5 14.25 12 21.35 12 21.35Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {%- endcase -%}
+        </span>
+        <div class="tb-cell__text">
+          <span class="tb-cell__title">{{ block.settings.title }}</span>
+          {%- if block.settings.description != blank -%}
+            <span class="tb-cell__desc">{{ block.settings.description }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "class": "trust-badges-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#1B4965"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "rgba(0,0,0,0.12)"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "desc_size",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 11
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck (Shipping)" },
+            { "value": "refresh", "label": "Refresh (Returns)" },
+            { "value": "clock", "label": "Clock (Fast)" },
+            { "value": "chat", "label": "Chat (Support)" },
+            { "value": "shield", "label": "Shield (Security)" },
+            { "value": "check", "label": "Checkmark" },
+            { "value": "star", "label": "Star (Quality)" },
+            { "value": "lock", "label": "Lock (Secure)" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "heart", "label": "Heart" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "On all orders"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "description": "On all orders"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "refresh",
+            "title": "30-Day Returns",
+            "description": "Hassle-free"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "clock",
+            "title": "Ships in 24hrs",
+            "description": "Fast processing"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "24/7 Support",
+            "description": "Always here to help"
+          }
+        }
+      ]
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}
