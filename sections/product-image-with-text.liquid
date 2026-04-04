@@ -43,14 +43,10 @@
   assign border_radius = section.settings.image_border_radius
   assign image_shadow = section.settings.image_shadow
   assign img_width = section.settings.image_width
-  if img_width > 70
-    assign img_width = 50
-  endif
   assign img_max_height = section.settings.image_max_height
   assign img_text_gap = section.settings.image_text_gap
   assign text_align = section.settings.text_alignment
   assign text_pos = section.settings.text_position
-  assign text_rest = 100 | minus: img_width
 -%}
 
 {%- if heading != blank or body != blank or image != blank -%}
@@ -82,13 +78,13 @@
       margin: 0 auto;
       padding: 0 24px;
       display: grid !important;
-      grid-template-columns: {{ img_width }}fr {{ text_rest }}fr !important;
+      grid-template-columns: {{ img_width }}px 1fr !important;
       align-items: {{ text_pos }};
       gap: var(--iwt-gap);
     }
 
     #product-iwt-{{ section.id }} .product-iwt__container--reverse {
-      grid-template-columns: {{ text_rest }}fr {{ img_width }}fr !important;
+      grid-template-columns: 1fr {{ img_width }}px !important;
     }
 
     #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
@@ -289,13 +285,12 @@
     {
       "type": "range",
       "id": "image_width",
-      "label": "Image Width (desktop)",
-      "info": "Percentage of section width the image takes. Text fills the rest.",
-      "min": 30,
-      "max": 70,
-      "step": 5,
-      "unit": "%",
-      "default": 50
+      "label": "Image Width",
+      "min": 200,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 500
     },
     {
       "type": "range",
