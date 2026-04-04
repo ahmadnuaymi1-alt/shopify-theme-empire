@@ -178,7 +178,7 @@
       "settings": {
         "heading": "<p>Key Features</p>",
         "image_fallback": "2",
-        "image_aspect_ratio": "square",
+        "image_aspect_ratio": "original",
         "image_border_radius": 0,
         "image_shadow": "none",
         "icon_size": 64,
