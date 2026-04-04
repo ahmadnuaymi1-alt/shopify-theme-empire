@@ -10,21 +10,31 @@
   assign img_aspect = section.settings.image_aspect_ratio
   assign img_radius = section.settings.image_border_radius
   assign img_shadow = section.settings.image_shadow
+  assign img_pt = section.settings.image_padding_top
+  assign img_pr = section.settings.image_padding_right
+  assign img_pb = section.settings.image_padding_bottom
+  assign img_pl = section.settings.image_padding_left
   assign hide_text_mobile = section.settings.mobile_hide_text
   assign feature_gap = section.settings.feature_gap
 
   assign f1_h = section.settings.feature_1_header
   assign f1_b = section.settings.feature_1_body
+  assign f1_icon = section.settings.feature_1_custom_icon
   assign f2_h = section.settings.feature_2_header
   assign f2_b = section.settings.feature_2_body
+  assign f2_icon = section.settings.feature_2_custom_icon
   assign f3_h = section.settings.feature_3_header
   assign f3_b = section.settings.feature_3_body
+  assign f3_icon = section.settings.feature_3_custom_icon
   assign f4_h = section.settings.feature_4_header
   assign f4_b = section.settings.feature_4_body
+  assign f4_icon = section.settings.feature_4_custom_icon
   assign f5_h = section.settings.feature_5_header
   assign f5_b = section.settings.feature_5_body
+  assign f5_icon = section.settings.feature_5_custom_icon
   assign f6_h = section.settings.feature_6_header
   assign f6_b = section.settings.feature_6_body
+  assign f6_icon = section.settings.feature_6_custom_icon
 
   comment
     Fallback to product metafields if section settings are empty
@@ -173,12 +183,20 @@
       display: flex;
       flex-direction: column;
       gap: var(--pf-gap);
+      justify-content: center;
     }
     #pf-{{ section.id }} .pf__left { order: 1; }
-    #pf-{{ section.id }} .pf__image { order: 2; }
+    #pf-{{ section.id }} .pf__image-wrap { order: 2; }
     #pf-{{ section.id }} .pf__right { order: 3; }
 
-    #pf-{{ section.id }} .pf__image img {
+    #pf-{{ section.id }} .pf__image-wrap {
+      padding-top: {{ img_pt }}px;
+      padding-right: {{ img_pr }}px;
+      padding-bottom: {{ img_pb }}px;
+      padding-left: {{ img_pl }}px;
+    }
+    #pf-{{ section.id }} .pf__image-wrap img,
+    #pf-{{ section.id }} .pf__image-wrap svg {
       width: 100%;
       height: auto;
       display: block;
@@ -188,9 +206,9 @@
         box-shadow: {{ img_shadow }};
       {%- endif -%}
     }
-    #pf-{{ section.id }} .pf__image--portrait img { aspect-ratio: 3 / 4; }
-    #pf-{{ section.id }} .pf__image--square img { aspect-ratio: 1 / 1; }
-    #pf-{{ section.id }} .pf__image--landscape img { aspect-ratio: 4 / 3; }
+    #pf-{{ section.id }} .pf__image-wrap--portrait img { aspect-ratio: 3 / 4; }
+    #pf-{{ section.id }} .pf__image-wrap--square img { aspect-ratio: 1 / 1; }
+    #pf-{{ section.id }} .pf__image-wrap--landscape img { aspect-ratio: 4 / 3; }
 
     #pf-{{ section.id }} .pf__item {
       display: flex;
@@ -208,6 +226,13 @@
     #pf-{{ section.id }} .pf__icon svg {
       width: 100%;
       height: 100%;
+    }
+    #pf-{{ section.id }} .pf__icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
     }
     #pf-{{ section.id }} .pf__title {
       font-size: 1rem;
@@ -230,7 +255,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
       }
-      #pf-{{ section.id }} .pf__image {
+      #pf-{{ section.id }} .pf__image-wrap {
         grid-column: 1 / -1;
         order: -1;
         max-width: 320px;
@@ -261,7 +286,11 @@
         {%- if f1_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {%- if f1_icon != blank -%}
+                {{ f1_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f1_h }}</p>
             {%- if f1_b != blank -%}<p class="pf__text">{{ f1_b }}</p>{%- endif -%}
@@ -270,7 +299,11 @@
         {%- if f2_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {%- if f2_icon != blank -%}
+                {{ f2_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f2_h }}</p>
             {%- if f2_b != blank -%}<p class="pf__text">{{ f2_b }}</p>{%- endif -%}
@@ -279,7 +312,11 @@
         {%- if f3_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              {%- if f3_icon != blank -%}
+                {{ f3_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f3_h }}</p>
             {%- if f3_b != blank -%}<p class="pf__text">{{ f3_b }}</p>{%- endif -%}
@@ -288,14 +325,15 @@
       </div>
 
       {%- comment -%}Center image{%- endcomment -%}
-      <div class="pf__image pf__image--{{ img_aspect }}">
+      <div class="pf__image-wrap pf__image-wrap--{{ img_aspect }}">
         {%- if center_image != blank -%}
           <img
-            src="{{ center_image | image_url: width: 800 }}"
+            src="{{ center_image | image_url: width: 900 }}"
             srcset="
-              {{ center_image | image_url: width: 300 }} 300w,
-              {{ center_image | image_url: width: 500 }} 500w,
-              {{ center_image | image_url: width: 800 }} 800w
+              {{ center_image | image_url: width: 400 }} 400w,
+              {{ center_image | image_url: width: 600 }} 600w,
+              {{ center_image | image_url: width: 900 }} 900w,
+              {{ center_image | image_url: width: 1200 }} 1200w
             "
             sizes="(max-width: 768px) 320px, 33vw"
             alt="{{ center_image.alt | escape }}"
@@ -313,7 +351,11 @@
         {%- if f4_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              {%- if f4_icon != blank -%}
+                {{ f4_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f4_h }}</p>
             {%- if f4_b != blank -%}<p class="pf__text">{{ f4_b }}</p>{%- endif -%}
@@ -322,7 +364,11 @@
         {%- if f5_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              {%- if f5_icon != blank -%}
+                {{ f5_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f5_h }}</p>
             {%- if f5_b != blank -%}<p class="pf__text">{{ f5_b }}</p>{%- endif -%}
@@ -331,7 +377,11 @@
         {%- if f6_h != blank -%}
           <div class="pf__item">
             <div class="pf__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {%- if f6_icon != blank -%}
+                {{ f6_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {%- endif -%}
             </div>
             <p class="pf__title">{{ f6_h }}</p>
             {%- if f6_b != blank -%}<p class="pf__text">{{ f6_b }}</p>{%- endif -%}
@@ -414,12 +464,63 @@
         { "value": "none", "label": "None" },
         { "value": "0 0 8px 2px rgba(0,0,0,0.06)", "label": "Subtle" },
         { "value": "0 0 16px 4px rgba(0,0,0,0.08)", "label": "Medium" },
-        { "value": "0 0 24px 6px rgba(0,0,0,0.14)", "label": "Strong" }
+        { "value": "0 0 24px 6px rgba(0,0,0,0.14)", "label": "Strong" },
+        { "value": "0 0 32px 8px rgba(0,0,0,0.22)", "label": "Extra strong" }
       ]
     },
     {
       "type": "header",
+      "content": "Image Padding"
+    },
+    {
+      "type": "range",
+      "id": "image_padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_right",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding right",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_padding_left",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding left",
+      "default": 0
+    },
+    {
+      "type": "header",
       "content": "Feature 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_1_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
     },
     {
       "type": "richtext",
@@ -436,6 +537,12 @@
       "content": "Feature 2"
     },
     {
+      "type": "image_picker",
+      "id": "feature_2_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
+    },
+    {
       "type": "richtext",
       "id": "feature_2_header",
       "label": "Feature 2 Header"
@@ -448,6 +555,12 @@
     {
       "type": "header",
       "content": "Feature 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_3_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
     },
     {
       "type": "richtext",
@@ -464,6 +577,12 @@
       "content": "Feature 4"
     },
     {
+      "type": "image_picker",
+      "id": "feature_4_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
+    },
+    {
       "type": "richtext",
       "id": "feature_4_header",
       "label": "Feature 4 Header"
@@ -478,6 +597,12 @@
       "content": "Feature 5"
     },
     {
+      "type": "image_picker",
+      "id": "feature_5_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
+    },
+    {
       "type": "richtext",
       "id": "feature_5_header",
       "label": "Feature 5 Header"
@@ -490,6 +615,12 @@
     {
       "type": "header",
       "content": "Feature 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_6_custom_icon",
+      "label": "Custom icon image",
+      "info": "Upload your own icon. Overrides the default SVG."
     },
     {
       "type": "richtext",
