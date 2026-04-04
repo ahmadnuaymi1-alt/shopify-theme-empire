@@ -42,6 +42,7 @@
   assign border_radius = section.settings.image_border_radius
   assign image_shadow = section.settings.image_shadow
   assign image_width = section.settings.image_width
+  assign image_height = section.settings.image_height
 -%}
 
 {%- if heading != blank or body != blank or image != blank -%}
@@ -96,7 +97,11 @@
 
     #product-iwt-{{ section.id }} .product-iwt__media img {
       width: 100%;
-      height: auto;
+      {%- if image_height > 0 -%}
+        height: {{ image_height }}px;
+      {%- else -%}
+        height: auto;
+      {%- endif -%}
       display: block;
       object-fit: cover;
       border-radius: var(--iwt-radius);
@@ -258,6 +263,17 @@
       "step": 5,
       "unit": "%",
       "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image Height",
+      "info": "Set to 0 for auto height (keeps original ratio).",
+      "min": 0,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "range",
