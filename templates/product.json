@@ -15,6 +15,19 @@
           "type": "price",
           "settings": {}
         },
+        "quick_features": {
+          "type": "quick_features",
+          "settings": {
+            "icon_color": "#2C5F2D",
+            "icon_size": 24,
+            "icon_1": "award",
+            "feature_1": "Authorized Dealer",
+            "icon_2": "shield",
+            "feature_2": "Full Manufacturer Warranty",
+            "icon_3": "chat",
+            "feature_3": "Free Technical Support"
+          }
+        },
         "form": {
           "type": "form",
           "settings": {
@@ -22,10 +35,31 @@
             "show_gift_card_recipient_form": false
           }
         },
-        "payment_icons": {
-          "type": "custom-liquid",
+        "trust_badges": {
+          "type": "trust_badges",
           "settings": {
-            "custom_liquid": "{% render 'payment-icons-block' %}"
+            "icon_color": "#1B4965",
+            "divider_color": "rgba(0,0,0,0.12)",
+            "title_size": 13,
+            "desc_size": 11,
+            "icon_1": "truck",
+            "title_1": "Free Shipping",
+            "desc_1": "On all orders",
+            "icon_2": "refresh",
+            "title_2": "30-Day Returns",
+            "desc_2": "Hassle-free",
+            "icon_3": "clock",
+            "title_3": "Ships in 24hrs",
+            "desc_3": "Fast processing",
+            "icon_4": "chat",
+            "title_4": "24/7 Support",
+            "desc_4": "Always here to help"
+          }
+        },
+        "payment_icons": {
+          "type": "payment_icons",
+          "settings": {
+            "icon_height": 26
           }
         },
         "description": {
@@ -37,7 +71,9 @@
         "title",
         "rating",
         "price",
+        "quick_features",
         "form",
+        "trust_badges",
         "payment_icons",
         "description"
       ],
@@ -50,50 +86,6 @@
         "gallery_video_looping": true,
         "gallery_hover_zoom": "disabled",
         "gallery_click_to_zoom": "always"
-      }
-    },
-    "trust_badges": {
-      "type": "trust-badges",
-      "blocks": {
-        "b1": {
-          "type": "badge",
-          "settings": {
-            "icon": "truck",
-            "title": "Free Shipping",
-            "description": "On all orders"
-          }
-        },
-        "b2": {
-          "type": "badge",
-          "settings": {
-            "icon": "refresh",
-            "title": "30-Day Returns",
-            "description": "Hassle-free"
-          }
-        },
-        "b3": {
-          "type": "badge",
-          "settings": {
-            "icon": "clock",
-            "title": "Ships in 24hrs",
-            "description": "Fast processing"
-          }
-        },
-        "b4": {
-          "type": "badge",
-          "settings": {
-            "icon": "chat",
-            "title": "24/7 Support",
-            "description": "Always here to help"
-          }
-        }
-      },
-      "block_order": ["b1", "b2", "b3", "b4"],
-      "settings": {
-        "icon_color": "#1B4965",
-        "divider_color": "rgba(0,0,0,0.12)",
-        "title_size": 13,
-        "desc_size": 11
       }
     },
     "wave_1": {
@@ -263,7 +255,6 @@
   },
   "order": [
     "main",
-    "trust_badges",
     "wave_1",
     "image_with_text",
     "wave_2",

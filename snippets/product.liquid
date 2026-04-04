@@ -585,21 +585,45 @@
 
             {% when 'quick_features' %}
               {%- assign qf_color = block.settings.icon_color -%}
+              {%- assign qf_size = block.settings.icon_size -%}
               <style>
-                .qf-inline { display:flex; flex-direction:column; gap:0.35rem; padding:0.5rem 0; }
-                .qf-inline__item { display:flex; align-items:center; gap:0.4rem; font-size:13px; line-height:1.3; }
-                .qf-inline__icon { flex-shrink:0; color:{{ qf_color }}; }
-                .qf-inline__icon svg { width:16px; height:16px; }
+                .qf-inline { display:flex; flex-direction:column; gap:0.5rem; padding:0.5rem 0; }
+                .qf-inline__item { display:flex; align-items:center; gap:0.6rem; font-size:13px; line-height:1.3; }
+                .qf-inline__circle { flex-shrink:0; width:{{ qf_size }}px; height:{{ qf_size }}px; border-radius:50%; background-color:{{ qf_color }}; color:#fff; display:flex; align-items:center; justify-content:center; }
+                .qf-inline__circle svg { width:{{ qf_size | divided_by: 2 }}px; height:{{ qf_size | divided_by: 2 }}px; }
                 @media (max-width:480px) { .qf-inline__item { font-size:12px; } }
               </style>
               <div class="qf-inline">
                 {%- for i in (1..3) -%}
                   {%- assign feat_key = 'feature_' | append: i -%}
+                  {%- assign icon_key = 'icon_' | append: i -%}
                   {%- assign feat_text = block.settings[feat_key] -%}
+                  {%- assign feat_icon = block.settings[icon_key] -%}
                   {%- if feat_text != blank -%}
                     <div class="qf-inline__item">
-                      <span class="qf-inline__icon">
-                        <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span class="qf-inline__circle">
+                        {%- case feat_icon -%}
+                          {%- when 'check' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'shield' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'star' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'truck' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                          {%- when 'award' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                          {%- when 'clock' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                          {%- when 'lock' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                          {%- when 'heart' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'tool' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                          {%- when 'chat' -%}
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {%- endcase -%}
                       </span>
                       <span>{{ feat_text }}</span>
                     </div>
