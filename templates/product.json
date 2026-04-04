@@ -172,6 +172,13 @@
       "type": "product-features",
       "settings": {
         "heading": "<p>Key Features</p>",
+        "image_fallback": "2",
+        "image_aspect_ratio": "square",
+        "image_border_radius": 0,
+        "image_shadow": "none",
+        "icon_size": 64,
+        "feature_gap": 72,
+        "mobile_hide_text": false,
         "feature_1_header": "<p>{{ product.metafields.custom.feature_1_header.value }}</p>",
         "feature_1_body": "<p>{{ product.metafields.custom.feature_1_body.value }}</p>",
         "feature_2_header": "<p>{{ product.metafields.custom.feature_2_header.value }}</p>",
