@@ -36,6 +36,82 @@
   assign f6_b = section.settings.feature_6_body
   assign f6_icon = section.settings.feature_6_custom_icon
 
+  comment
+    Fallback to product metafields if section settings are empty
+  endcomment
+  if f1_h == blank or f1_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_1_header.value
+    if mf != blank
+      assign f1_h = mf
+    endif
+  endif
+  if f1_b == blank or f1_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_1_body.value
+    if mf != blank
+      assign f1_b = mf
+    endif
+  endif
+  if f2_h == blank or f2_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_2_header.value
+    if mf != blank
+      assign f2_h = mf
+    endif
+  endif
+  if f2_b == blank or f2_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_2_body.value
+    if mf != blank
+      assign f2_b = mf
+    endif
+  endif
+  if f3_h == blank or f3_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_3_header.value
+    if mf != blank
+      assign f3_h = mf
+    endif
+  endif
+  if f3_b == blank or f3_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_3_body.value
+    if mf != blank
+      assign f3_b = mf
+    endif
+  endif
+  if f4_h == blank or f4_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_4_header.value
+    if mf != blank
+      assign f4_h = mf
+    endif
+  endif
+  if f4_b == blank or f4_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_4_body.value
+    if mf != blank
+      assign f4_b = mf
+    endif
+  endif
+  if f5_h == blank or f5_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_5_header.value
+    if mf != blank
+      assign f5_h = mf
+    endif
+  endif
+  if f5_b == blank or f5_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_5_body.value
+    if mf != blank
+      assign f5_b = mf
+    endif
+  endif
+  if f6_h == blank or f6_h == '<p></p>'
+    assign mf = product.metafields.custom.feature_6_header.value
+    if mf != blank
+      assign f6_h = mf
+    endif
+  endif
+  if f6_b == blank or f6_b == '<p></p>'
+    assign mf = product.metafields.custom.feature_6_body.value
+    if mf != blank
+      assign f6_b = mf
+    endif
+  endif
+
   assign has_features = false
   if f1_h != blank or f2_h != blank or f3_h != blank or f4_h != blank or f5_h != blank or f6_h != blank
     assign has_features = true
@@ -55,65 +131,51 @@
 -%}
 
 {%- if has_features -%}
-<section
-  id="pf-{{ section.id }}"
-  style="
-    --pf-bg: {{ bg_color }};
-    --pf-text: {{ text_color }};
-    --pf-heading: {{ heading_color }};
-    --pf-icon: {{ icon_color }};
-    --pf-pt: {{ pt }}px;
-    --pf-pb: {{ pb }}px;
-    --pf-icon-size: {{ icon_size }}px;
-    --pf-gap: {{ feature_gap }}px;
-  "
->
   <style>
-    #pf-{{ section.id }} {
-      background-color: var(--pf-bg);
-      color: var(--pf-text);
-      padding-top: var(--pf-pt);
-      padding-bottom: var(--pf-pb);
+    #shopify-section-{{ section.id }} {
+      --pf-icon-size: {{ icon_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .pf__section {
+      background-color: {{ bg_color }};
+      color: {{ text_color }};
+      padding-top: {{ pt }}px;
+      padding-bottom: {{ pb }}px;
       width: 100%;
     }
-    #pf-{{ section.id }} .pf__container {
+
+    #shopify-section-{{ section.id }} .pf__container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
-    #pf-{{ section.id }} .pf__heading {
-      color: var(--pf-heading);
+
+    #shopify-section-{{ section.id }} .pf__heading {
+      color: {{ heading_color }};
       font-size: 28px;
       font-weight: 700;
       text-align: center;
       margin: 0 0 8px 0;
       line-height: 1.3;
     }
-    #pf-{{ section.id }} .pf__heading p { margin: 0; }
-    #pf-{{ section.id }} .pf__divider {
+    #shopify-section-{{ section.id }} .pf__heading p { margin: 0; }
+
+    #shopify-section-{{ section.id }} .pf__divider {
       width: 48px;
       height: 3px;
-      background-color: var(--pf-icon);
+      background-color: {{ icon_color }};
       margin: 0 auto 44px auto;
       border-radius: 2px;
     }
-    #pf-{{ section.id }} .pf__grid {
+
+    #shopify-section-{{ section.id }} .pf__grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1fr;
+      gap: 2rem;
       align-items: center;
     }
-    #pf-{{ section.id }} .pf__column {
-      display: flex;
-      flex-direction: column;
-      gap: var(--pf-gap);
-      justify-content: center;
-    }
-    #pf-{{ section.id }} .pf__left { order: 1; }
-    #pf-{{ section.id }} .pf__image-wrap { order: 2; }
-    #pf-{{ section.id }} .pf__right { order: 3; }
 
-    #pf-{{ section.id }} .pf__image-wrap {
+    #shopify-section-{{ section.id }} .pf__image-wrap {
       max-width: 100%;
       margin: 0 auto;
       padding-top: {{ img_pt }}px;
@@ -121,202 +183,243 @@
       padding-bottom: {{ img_pb }}px;
       padding-left: {{ img_pl }}px;
     }
-    #pf-{{ section.id }} .pf__image-wrap img,
-    #pf-{{ section.id }} .pf__image-wrap svg {
+
+    #shopify-section-{{ section.id }} .pf__image-wrap img,
+    #shopify-section-{{ section.id }} .pf__image-wrap svg {
       width: 100%;
       height: auto;
       display: block;
-      object-fit: cover;
       border-radius: {{ img_radius }}px;
+      object-fit: cover;
       {%- if img_shadow != 'none' -%}
         box-shadow: {{ img_shadow }};
       {%- endif -%}
     }
-    #pf-{{ section.id }} .pf__image-wrap--portrait img { aspect-ratio: 3 / 4; }
-    #pf-{{ section.id }} .pf__image-wrap--square img { aspect-ratio: 1 / 1; }
-    #pf-{{ section.id }} .pf__image-wrap--landscape img { aspect-ratio: 4 / 3; }
 
-    #pf-{{ section.id }} .pf__item {
+    #shopify-section-{{ section.id }} .pf__image-wrap--portrait img {
+      aspect-ratio: 3 / 4;
+    }
+
+    #shopify-section-{{ section.id }} .pf__image-wrap--square img {
+      aspect-ratio: 1 / 1;
+    }
+
+    #shopify-section-{{ section.id }} .pf__image-wrap--landscape img {
+      aspect-ratio: 4 / 3;
+    }
+
+    #shopify-section-{{ section.id }} .pf__column {
+      display: flex;
+      flex-direction: column;
+      gap: {{ feature_gap }}px;
+    }
+
+    #shopify-section-{{ section.id }} .pf__item {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
-    #pf-{{ section.id }} .pf__icon {
+
+    #shopify-section-{{ section.id }} .pf__icon {
       width: var(--pf-icon-size);
       height: var(--pf-icon-size);
       flex-shrink: 0;
-      color: var(--pf-icon);
+      color: {{ icon_color }};
     }
-    #pf-{{ section.id }} .pf__icon svg {
+
+    #shopify-section-{{ section.id }} .pf__icon svg {
       width: 100%;
       height: 100%;
     }
-    #pf-{{ section.id }} .pf__icon img {
+
+    #shopify-section-{{ section.id }} .pf__icon img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       border-radius: 0;
       box-shadow: none;
     }
-    #pf-{{ section.id }} .pf__title {
+
+    #shopify-section-{{ section.id }} .pf__title {
       font-size: 1rem;
       font-weight: 600;
       line-height: 1.3;
       margin: 0;
-      color: var(--pf-heading);
+      color: {{ heading_color }};
     }
-    #pf-{{ section.id }} .pf__title p { margin: 0; }
-    #pf-{{ section.id }} .pf__text {
+    #shopify-section-{{ section.id }} .pf__title p { margin: 0; }
+
+    #shopify-section-{{ section.id }} .pf__text {
       font-size: 0.875rem;
-      line-height: 1.55;
+      line-height: 1.5;
       opacity: 0.75;
       margin: 0;
     }
-    #pf-{{ section.id }} .pf__text p { margin: 0; }
+    #shopify-section-{{ section.id }} .pf__text p { margin: 0; }
 
-    @media (max-width: 768px) {
-      #pf-{{ section.id }} .pf__grid {
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .pf__grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 3rem;
+      }
+
+      #shopify-section-{{ section.id }} .pf__image-wrap {
+        order: 2;
+      }
+
+      #shopify-section-{{ section.id }} .pf__left {
+        order: 1;
+      }
+
+      #shopify-section-{{ section.id }} .pf__right {
+        order: 3;
+      }
+    }
+
+    @media screen and (max-width: 699px) {
+      #shopify-section-{{ section.id }} .pf__grid {
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
       }
-      #pf-{{ section.id }} .pf__image-wrap {
+
+      #shopify-section-{{ section.id }} .pf__image-wrap {
         grid-column: 1 / -1;
         order: -1;
-        max-width: 320px;
-        margin: 0 auto;
       }
-      #pf-{{ section.id }} .pf__left,
-      #pf-{{ section.id }} .pf__right {
+
+      #shopify-section-{{ section.id }} .pf__left,
+      #shopify-section-{{ section.id }} .pf__right {
         display: contents;
       }
-      #pf-{{ section.id }} .pf__item { gap: 0.4rem; }
-      #pf-{{ section.id }} .pf__heading { font-size: 22px; }
-      #pf-{{ section.id }} .pf__divider { margin-bottom: 28px; }
+
+      #shopify-section-{{ section.id }} .pf__item {
+        gap: 0.5rem;
+      }
+
+      #shopify-section-{{ section.id }} .pf__heading {
+        font-size: 22px;
+      }
+
+      #shopify-section-{{ section.id }} .pf__divider {
+        margin-bottom: 28px;
+      }
+
       {%- if hide_text_mobile -%}
-        #pf-{{ section.id }} .pf__text { display: none; }
+        #shopify-section-{{ section.id }} .pf__text {
+          display: none;
+        }
       {%- endif -%}
     }
   </style>
 
-  <div class="pf__container">
-    {%- if heading != blank -%}
-      <div class="pf__heading">{{ heading }}</div>
-      <div class="pf__divider"></div>
-    {%- endif -%}
+  <div class="pf__section">
+    <div class="pf__container">
+      {%- if heading != blank -%}
+        <div class="pf__heading">{{ heading }}</div>
+        <div class="pf__divider"></div>
+      {%- endif -%}
 
-    <div class="pf__grid">
-      {%- comment -%}Left column: features 1-3{%- endcomment -%}
-      <div class="pf__column pf__left">
-        {%- if f1_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f1_icon != blank -%}
-                {{ f1_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              {%- endif -%}
+      <div class="pf__grid">
+        {%- comment -%}Left column: features 1-3{%- endcomment -%}
+        <div class="pf__column pf__left">
+          {%- if f1_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f1_icon != blank -%}
+                  {{ f1_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f1_h }}</p>
+              {%- if f1_b != blank -%}<p class="pf__text">{{ f1_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f1_h }}</p>
-            {%- if f1_b != blank -%}<p class="pf__text">{{ f1_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
-        {%- if f2_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f2_icon != blank -%}
-                {{ f2_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              {%- endif -%}
+          {%- endif -%}
+          {%- if f2_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f2_icon != blank -%}
+                  {{ f2_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f2_h }}</p>
+              {%- if f2_b != blank -%}<p class="pf__text">{{ f2_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f2_h }}</p>
-            {%- if f2_b != blank -%}<p class="pf__text">{{ f2_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
-        {%- if f3_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f3_icon != blank -%}
-                {{ f3_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              {%- endif -%}
+          {%- endif -%}
+          {%- if f3_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f3_icon != blank -%}
+                  {{ f3_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f3_h }}</p>
+              {%- if f3_b != blank -%}<p class="pf__text">{{ f3_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f3_h }}</p>
-            {%- if f3_b != blank -%}<p class="pf__text">{{ f3_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
-      </div>
+          {%- endif -%}
+        </div>
 
-      {%- comment -%}Center image{%- endcomment -%}
-      <div class="pf__image-wrap pf__image-wrap--{{ img_aspect }}">
-        {%- if center_image != blank -%}
-          <img
-            src="{{ center_image | image_url: width: 900 }}"
-            srcset="
-              {{ center_image | image_url: width: 400 }} 400w,
-              {{ center_image | image_url: width: 600 }} 600w,
-              {{ center_image | image_url: width: 900 }} 900w,
-              {{ center_image | image_url: width: 1200 }} 1200w
-            "
-            sizes="(max-width: 768px) 320px, 33vw"
-            alt="{{ center_image.alt | escape }}"
-            loading="lazy"
-            width="{{ center_image.width }}"
-            height="{{ center_image.height }}"
-          />
-        {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
-        {%- endif -%}
-      </div>
+        {%- comment -%}Center image{%- endcomment -%}
+        <div class="pf__image-wrap pf__image-wrap--{{ img_aspect }}">
+          {%- if center_image != blank -%}
+            {%- assign sizes = '(max-width: 699px) 100vw, 33vw' -%}
+            {{- center_image | image_url: width: center_image.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200', loading: 'lazy' -}}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </div>
 
-      {%- comment -%}Right column: features 4-6{%- endcomment -%}
-      <div class="pf__column pf__right">
-        {%- if f4_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f4_icon != blank -%}
-                {{ f4_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              {%- endif -%}
+        {%- comment -%}Right column: features 4-6{%- endcomment -%}
+        <div class="pf__column pf__right">
+          {%- if f4_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f4_icon != blank -%}
+                  {{ f4_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f4_h }}</p>
+              {%- if f4_b != blank -%}<p class="pf__text">{{ f4_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f4_h }}</p>
-            {%- if f4_b != blank -%}<p class="pf__text">{{ f4_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
-        {%- if f5_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f5_icon != blank -%}
-                {{ f5_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              {%- endif -%}
+          {%- endif -%}
+          {%- if f5_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f5_icon != blank -%}
+                  {{ f5_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f5_h }}</p>
+              {%- if f5_b != blank -%}<p class="pf__text">{{ f5_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f5_h }}</p>
-            {%- if f5_b != blank -%}<p class="pf__text">{{ f5_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
-        {%- if f6_h != blank -%}
-          <div class="pf__item">
-            <div class="pf__icon">
-              {%- if f6_icon != blank -%}
-                {{ f6_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
-              {%- else -%}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              {%- endif -%}
+          {%- endif -%}
+          {%- if f6_h != blank -%}
+            <div class="pf__item">
+              <div class="pf__icon">
+                {%- if f6_icon != blank -%}
+                  {{ f6_icon | image_url: width: 128 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {%- endif -%}
+              </div>
+              <p class="pf__title">{{ f6_h }}</p>
+              {%- if f6_b != blank -%}<p class="pf__text">{{ f6_b }}</p>{%- endif -%}
             </div>
-            <p class="pf__title">{{ f6_h }}</p>
-            {%- if f6_b != blank -%}<p class="pf__text">{{ f6_b }}</p>{%- endif -%}
-          </div>
-        {%- endif -%}
+          {%- endif -%}
+        </div>
       </div>
     </div>
   </div>
-</section>
 {%- endif -%}
 
 {% schema %}
@@ -382,19 +485,6 @@
       "default": 8
     },
     {
-      "type": "select",
-      "id": "image_shadow",
-      "label": "Image shadow",
-      "default": "0 0 16px 4px rgba(0,0,0,0.08)",
-      "options": [
-        { "value": "none", "label": "None" },
-        { "value": "0 0 8px 2px rgba(0,0,0,0.06)", "label": "Subtle" },
-        { "value": "0 0 16px 4px rgba(0,0,0,0.08)", "label": "Medium" },
-        { "value": "0 0 24px 6px rgba(0,0,0,0.14)", "label": "Strong" },
-        { "value": "0 0 32px 8px rgba(0,0,0,0.22)", "label": "Extra strong" }
-      ]
-    },
-    {
       "type": "header",
       "content": "Image Padding"
     },
@@ -437,6 +527,24 @@
       "unit": "px",
       "label": "Padding left",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Image Effects"
+    },
+    {
+      "type": "select",
+      "id": "image_shadow",
+      "label": "Image shadow",
+      "info": "Adds a shadow around the image to make it pop.",
+      "default": "0 0 16px 4px rgba(0,0,0,0.08)",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "0 0 8px 2px rgba(0,0,0,0.06)", "label": "Subtle" },
+        { "value": "0 0 16px 4px rgba(0,0,0,0.08)", "label": "Medium" },
+        { "value": "0 0 24px 6px rgba(0,0,0,0.14)", "label": "Strong" },
+        { "value": "0 0 32px 8px rgba(0,0,0,0.22)", "label": "Extra strong" }
+      ]
     },
     {
       "type": "header",
