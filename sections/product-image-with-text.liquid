@@ -33,6 +33,7 @@
       assign image = mf_image
     endif
   endif
+
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
   assign heading_color = section.settings.heading_color
@@ -41,8 +42,12 @@
   assign pb = section.settings.padding_bottom
   assign border_radius = section.settings.image_border_radius
   assign image_shadow = section.settings.image_shadow
-  assign image_width = section.settings.image_width
-  assign image_height = section.settings.image_height
+  assign img_width = section.settings.image_width
+  assign img_max_height = section.settings.image_max_height
+  assign img_text_gap = section.settings.image_text_gap
+  assign text_align = section.settings.text_alignment
+  assign text_pos = section.settings.text_position
+  assign text_rest = 100 | minus: img_width
 -%}
 
 {%- if heading != blank or body != blank or image != blank -%}
@@ -57,6 +62,7 @@
     --iwt-radius: {{ border_radius }}px;
     --iwt-pt: {{ pt }}px;
     --iwt-pb: {{ pb }}px;
+    --iwt-gap: {{ img_text_gap }}px;
   "
 >
   <style>
@@ -73,17 +79,21 @@
       margin: 0 auto;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: {{ image_width }}px 1fr;
-      align-items: center;
-      gap: 60px;
+      grid-template-columns: {{ img_width }}fr {{ text_rest }}fr;
+      align-items: {{ text_pos }};
+      gap: var(--iwt-gap);
     }
 
     #product-iwt-{{ section.id }} .product-iwt__container--reverse {
-      direction: rtl;
+      grid-template-columns: {{ text_rest }}fr {{ img_width }}fr;
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__container--reverse > * {
-      direction: ltr;
+    #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
+      order: 2;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__content {
+      order: 1;
     }
 
     #product-iwt-{{ section.id }} .product-iwt__media {
@@ -97,11 +107,8 @@
 
     #product-iwt-{{ section.id }} .product-iwt__media img {
       width: 100%;
-      {%- if image_height > 0 -%}
-        height: {{ image_height }}px;
-      {%- else -%}
-        height: auto;
-      {%- endif -%}
+      max-height: {{ img_max_height }}px;
+      height: auto;
       display: block;
       object-fit: cover;
       border-radius: var(--iwt-radius);
@@ -111,6 +118,7 @@
       display: flex;
       flex-direction: column;
       gap: 0;
+      text-align: {{ text_align }};
     }
 
     #product-iwt-{{ section.id }} .product-iwt__accent-bar {
@@ -119,6 +127,12 @@
       background-color: var(--iwt-accent);
       margin-bottom: 20px;
       border-radius: 2px;
+      {%- if text_align == 'center' -%}
+        margin-left: auto;
+        margin-right: auto;
+      {%- elsif text_align == 'right' -%}
+        margin-left: auto;
+      {%- endif -%}
     }
 
     #product-iwt-{{ section.id }} .product-iwt__heading {
@@ -156,7 +170,23 @@
       #product-iwt-{{ section.id }} .product-iwt__container--reverse {
         grid-template-columns: 1fr;
         gap: 32px;
-        direction: ltr;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
+        order: -1;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__content {
+        order: unset;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__content {
+        text-align: center;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__accent-bar {
+        margin-left: auto;
+        margin-right: auto;
       }
 
       #product-iwt-{{ section.id }} .product-iwt__heading {
@@ -256,23 +286,24 @@
     {
       "type": "range",
       "id": "image_width",
-      "label": "Image Width",
+      "label": "Image Width (desktop)",
+      "info": "Percentage of section width the image takes. Text fills the rest.",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_max_height",
+      "label": "Image Max Height",
+      "info": "Caps how tall the image can be. Set to 800 for no limit. Image always keeps its ratio.",
       "min": 200,
       "max": 800,
       "step": 20,
       "unit": "px",
-      "default": 500
-    },
-    {
-      "type": "range",
-      "id": "image_height",
-      "label": "Image Height",
-      "info": "Set to 0 for auto height (keeps original ratio).",
-      "min": 0,
-      "max": 700,
-      "step": 20,
-      "unit": "px",
-      "default": 0
+      "default": 800
     },
     {
       "type": "range",
@@ -295,6 +326,42 @@
         { "value": "0 8px 24px rgba(0,0,0,0.16)", "label": "Strong" }
       ],
       "default": "0 2px 8px rgba(0,0,0,0.08)"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text Vertical Position",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "image_text_gap",
+      "label": "Gap Between Image and Text",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
     },
     {
       "type": "header",
