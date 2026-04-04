@@ -1,0 +1,58 @@
+/* ============================================
+   GeoWorks Supply — Custom Overrides
+   ============================================ */
+
+/* --- Add to Cart Button: Filled with shadow + hover animation --- */
+.product-form--atc-button {
+  background-color: #2C5F2D !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(44, 95, 45, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  border-radius: 6px;
+}
+
+.product-form--atc-button:not(.disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(44, 95, 45, 0.4);
+  background-color: #245024 !important;
+}
+
+.product-form--atc-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(44, 95, 45, 0.2);
+}
+
+.product-form--atc-button[disabled] {
+  background-color: #ccc !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Smart payment button override */
+.smart-payment-enabled .product-form--atc-button {
+  background-color: #2C5F2D !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.smart-payment-enabled .product-form--atc-button:not(.disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(44, 95, 45, 0.4);
+  background-color: #245024 !important;
+}
+
+/* --- Hide ATC notification banner (replaced by cart drawer) --- */
+.atc-banner--container {
+  display: none !important;
+}
+
+/* --- Smooth transitions on all primary buttons --- */
+.button-primary {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

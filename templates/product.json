@@ -7,7 +7,7 @@
           "type": "title",
           "settings": {}
         },
-        "2e128dd1-7dbd-45da-966d-745faa090a0f": {
+        "rating": {
           "type": "rating",
           "settings": {}
         },
@@ -15,240 +15,224 @@
           "type": "price",
           "settings": {}
         },
-        "12214949-0a99-47d0-875d-57cf008e67f8": {
-          "type": "inventory_status",
-          "settings": {
-            "inventory_display": "all_products",
-            "inventory_transfer_notice": true
-          }
-        },
-        "470d7baa-1f3c-49c2-b147-9e4d935fa956": {
+        "form": {
           "type": "form",
           "settings": {
             "enable_local_pickup": true,
             "show_gift_card_recipient_form": false
           }
         },
-        "a859ab8c-ea1b-477b-9689-5df10f371888": {
-          "type": "key_details",
+        "trust_badges": {
+          "type": "custom-liquid",
           "settings": {
-            "icon": "icon-transfer",
-            "title": "Free returns on all eligible orders",
-            "text": "<p>You have 30 days to request a return. All sale items are final sale.</p>",
-            "text_color": "#1D1D1D",
-            "icon_color": "#1D1D1D",
-            "background_color": "#f5f3ed"
+            "custom_liquid": "{% render 'trust-badges-block' %}"
+          }
+        },
+        "payment_icons": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "{% render 'payment-icons-block' %}"
           }
         },
         "description": {
           "type": "description",
           "settings": {}
-        },
-        "48a391d6-e89f-43a8-8e7d-58a35489c1da": {
-          "type": "collapsible-tab",
-          "settings": {
-            "collapsible_tab_heading": "Shipping information"
-          }
-        },
-        "682cc9f8-201b-4bac-929c-fb218c02d4f1": {
-          "type": "collapsible-tab",
-          "settings": {
-            "collapsible_tab_heading": "Returns & warranty"
-          }
         }
       },
       "block_order": [
         "title",
-        "2e128dd1-7dbd-45da-966d-745faa090a0f",
+        "rating",
         "price",
-        "12214949-0a99-47d0-875d-57cf008e67f8",
-        "470d7baa-1f3c-49c2-b147-9e4d935fa956",
-        "a859ab8c-ea1b-477b-9689-5df10f371888",
-        "description",
-        "48a391d6-e89f-43a8-8e7d-58a35489c1da",
-        "682cc9f8-201b-4bac-929c-fb218c02d4f1"
+        "form",
+        "trust_badges",
+        "payment_icons",
+        "description"
       ],
       "settings": {
         "gallery_aspect_ratio": "natural",
         "gallery_image_crop": false,
         "gallery_thumbnail_position": "below",
+        "gallery_thumbnail_layout": "grid",
         "gallery_video_autoplay": true,
         "gallery_video_looping": true,
         "gallery_hover_zoom": "disabled",
         "gallery_click_to_zoom": "always"
       }
     },
-    "recommendations": {
-      "type": "static-product-recommendations",
+    "wave_1": {
+      "type": "ss-waves",
       "settings": {
-        "show_product_recommendations": true,
-        "product_recommendations_heading": "You may also like"
+        "wave_height": 300,
+        "wave_curvature": 250,
+        "wave_style": "normal",
+        "wave_side": "0",
+        "animation": true,
+        "animation_duration": 5,
+        "background_color": "#FFFFFF",
+        "wave_color": "#f5f3ed",
+        "margin_top": -40,
+        "margin_bottom": -40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "full_width": true,
+        "content_width": 120
       }
     },
-    "recently-viewed": {
-      "type": "static-recently-viewed",
+    "image_with_text": {
+      "type": "product-image-with-text",
       "settings": {
-        "enable_recently_viewed_products": true
+        "heading": "",
+        "body": "",
+        "image_position": "right",
+        "background_color": "#f5f3ed",
+        "text_color": "#1d1d1d",
+        "heading_color": "#1B4965",
+        "accent_color": "#2C5F2D",
+        "padding_top": 60,
+        "padding_bottom": 60
       }
     },
-    "163052291879c982d7": {
-      "type": "dynamic-collection-list",
-      "blocks": {
-        "163052291879c982d7-0": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        },
-        "163052291879c982d7-1": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        },
-        "163052291879c982d7-2": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        },
-        "163052291879c982d7-3": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        },
-        "163052291879c982d7-4": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        },
-        "9df0cc62-63ca-4469-b766-c0c3d78cdf52": {
-          "type": "collection",
-          "settings": {
-            "title": ""
-          }
-        }
-      },
-      "block_order": [
-        "163052291879c982d7-0",
-        "163052291879c982d7-1",
-        "163052291879c982d7-2",
-        "163052291879c982d7-3",
-        "163052291879c982d7-4",
-        "9df0cc62-63ca-4469-b766-c0c3d78cdf52"
-      ],
+    "wave_2": {
+      "type": "ss-wave-2",
       "settings": {
-        "title": "Related categories",
-        "thumbnail_columns_desktop": 6,
-        "thumbnail_columns_mobile": 2,
-        "image-crop": "circle",
-        "cta_label": "",
-        "cta_link": "",
-        "cta_button_style": "primary"
+        "wave_height": 300,
+        "wave_curvature": 250,
+        "wave_style": "normal",
+        "wave_side": "180",
+        "animation": true,
+        "animation_duration": 5,
+        "background_color": "#FFFFFF",
+        "wave_color": "#f5f3ed",
+        "margin_top": -40,
+        "margin_bottom": -40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "full_width": true,
+        "content_width": 120
       }
     },
-    "16305229666e715e06": {
-      "type": "dynamic-promo-grid",
-      "blocks": {
-        "16305229666e715e06-0": {
-          "type": "promotion",
-          "settings": {
-            "title": "Warehouse Sale",
-            "text": "Our most anticipated sale of discontinued items has finally arrived! While supplies last.",
-            "color": "#ffffff",
-            "button_text": "Shop Sale",
-            "button_style": "secondary",
-            "show_overlay": false,
-            "background": "",
-            "opacity": 50
-          }
-        },
-        "16305229666e715e06-1": {
-          "type": "promotion",
-          "settings": {
-            "title": "Open Box Deal",
-            "text": "Their return, your reward! Starting today, shop new exclusive products for less.",
-            "color": "#ffffff",
-            "button_text": "Save Now",
-            "button_style": "primary",
-            "show_overlay": false,
-            "background": "",
-            "opacity": 50
-          }
-        }
-      },
-      "block_order": [
-        "16305229666e715e06-0",
-        "16305229666e715e06-1"
-      ],
+    "features": {
+      "type": "product-features",
       "settings": {
-        "title": "",
-        "section_height": "small",
-        "section_columns": 2,
-        "text_alignment": "center-left"
+        "heading": "<p>Key Features</p>",
+        "columns_desktop": 3,
+        "background_color": "#ffffff",
+        "text_color": "#3a3a3a",
+        "heading_color": "#1B4965",
+        "icon_bg_color": "#2C5F2D",
+        "card_border_color": "#e8e4de",
+        "padding_top": 60,
+        "padding_bottom": 60
       }
     },
-    "163052297641b66005": {
+    "wave_3": {
+      "type": "ss-waves",
+      "settings": {
+        "wave_height": 300,
+        "wave_curvature": 250,
+        "wave_style": "normal",
+        "wave_side": "0",
+        "animation": true,
+        "animation_duration": 5,
+        "background_color": "#FFFFFF",
+        "wave_color": "#f9f7f3",
+        "margin_top": -40,
+        "margin_bottom": -40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 0,
+        "padding_horizontal_mobile": 0,
+        "full_width": true,
+        "content_width": 120
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "settings": {
+        "heading": "<p>Frequently Asked Questions</p>",
+        "subheading": "<p>Find answers to common questions about this product</p>",
+        "open_first": true,
+        "background_color": "#f9f7f3",
+        "text_color": "#3a3a3a",
+        "heading_color": "#1B4965",
+        "accent_color": "#2C5F2D",
+        "border_color": "#e0dcd5",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "highlights": {
       "type": "dynamic-highlights-banner",
       "blocks": {
-        "163052297641b66005-0": {
+        "h1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "icon-award-winning",
+            "title": "Authorized Dealer",
+            "text": "<p>Official products from trusted brands</p>",
+            "link": ""
+          }
+        },
+        "h2": {
           "type": "highlight",
           "settings": {
             "icon": "icon-delivery-cart",
             "title": "Free Shipping",
-            "text": "<p>When you spend $50 or more</p>"
+            "text": "<p>On all orders across the US</p>",
+            "link": ""
           }
         },
-        "163052297641b66005-1": {
+        "h3": {
           "type": "highlight",
           "settings": {
             "icon": "icon-chat",
-            "title": "Here to Help",
-            "text": "<p>Get in touch with us 7 days a week</p>"
+            "title": "Expert Support",
+            "text": "<p>Technical help when you need it</p>",
+            "link": ""
           }
         },
-        "163052297641b66005-2": {
+        "h4": {
           "type": "highlight",
           "settings": {
-            "icon": "icon-store",
-            "title": "Store Pickup",
-            "text": "<p>Pick up your order yourself, for free</p>"
-          }
-        },
-        "163052297641b66005-3": {
-          "type": "highlight",
-          "settings": {
-            "icon": "icon-transfer",
-            "title": "Easy Exchanges",
-            "text": "<p>Return or exchange within 60 days</p>"
+            "icon": "icon-shield",
+            "title": "Secure Payments",
+            "text": "<p>Encrypted checkout you can trust</p>",
+            "link": ""
           }
         }
       },
-      "block_order": [
-        "163052297641b66005-0",
-        "163052297641b66005-1",
-        "163052297641b66005-2",
-        "163052297641b66005-3"
-      ],
+      "block_order": ["h1", "h2", "h3", "h4"],
       "settings": {
         "section_spacing": true,
         "section_width": "full-width",
         "icon_layout": "center",
         "color": "#1d1d1d",
-        "icon_color": "#046e82",
+        "icon_color": "#1B4965",
         "background_color": "#ffffff",
         "mobile_layout": "grid"
+      }
+    },
+    "recommendations": {
+      "type": "static-product-recommendations",
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You May Also Like"
       }
     }
   },
   "order": [
     "main",
-    "recommendations",
-    "recently-viewed",
-    "163052291879c982d7",
-    "16305229666e715e06",
-    "163052297641b66005"
+    "wave_1",
+    "image_with_text",
+    "wave_2",
+    "features",
+    "wave_3",
+    "faq",
+    "highlights",
+    "recommendations"
   ]
 }

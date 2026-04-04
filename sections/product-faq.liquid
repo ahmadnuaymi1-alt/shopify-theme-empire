@@ -3,8 +3,12 @@
   assign subheading = section.settings.subheading
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
+  assign heading_color = section.settings.heading_color
+  assign accent_color = section.settings.accent_color
+  assign border_color = section.settings.border_color
   assign pt = section.settings.padding_top
   assign pb = section.settings.padding_bottom
+  assign open_first = section.settings.open_first
 
   assign q1 = section.settings.faq_q1
   assign a1 = section.settings.faq_a1
@@ -26,95 +30,257 @@
   id="product-faq-{{ section.id }}"
   class="product-faq"
   style="
-    background-color: {{ bg_color }};
-    color: {{ text_color }};
-    padding-top: {{ pt }}px;
-    padding-bottom: {{ pb }}px;
+    --faq-bg: {{ bg_color }};
+    --faq-text: {{ text_color }};
+    --faq-heading: {{ heading_color }};
+    --faq-accent: {{ accent_color }};
+    --faq-border: {{ border_color }};
+    --faq-pt: {{ pt }}px;
+    --faq-pb: {{ pb }}px;
   "
 >
-  <div class="product-faq__container">
-    {%- if heading != blank -%}
-      <h2 class="product-faq__heading" style="color: {{ text_color }};">
-        {{ heading }}
-      </h2>
-    {%- endif -%}
+  <style>
+    #product-faq-{{ section.id }} {
+      background-color: var(--faq-bg);
+      color: var(--faq-text);
+      padding-top: var(--faq-pt);
+      padding-bottom: var(--faq-pb);
+      width: 100%;
+    }
 
-    {%- if subheading != blank -%}
-      <p class="product-faq__subheading" style="color: {{ text_color }};">
-        {{ subheading }}
-      </p>
-    {%- endif -%}
+    #product-faq-{{ section.id }} .product-faq__container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__heading {
+      color: var(--faq-heading);
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__heading p {
+      margin: 0;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__subheading {
+      color: var(--faq-text);
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 15px;
+      opacity: 0.7;
+      margin: 0 0 16px 0;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__subheading p {
+      margin: 0;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__accent-bar {
+      width: 48px;
+      height: 3px;
+      background-color: var(--faq-accent);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__item {
+      border-bottom: 1px solid var(--faq-border);
+    }
+
+    #product-faq-{{ section.id }} .product-faq__item:first-child {
+      border-top: 1px solid var(--faq-border);
+    }
+
+    #product-faq-{{ section.id }} .product-faq__question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--faq-heading);
+      list-style: none;
+      gap: 16px;
+      transition: color 0.2s ease;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__question::-webkit-details-marker {
+      display: none;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__question::marker {
+      display: none;
+      content: "";
+    }
+
+    #product-faq-{{ section.id }} .product-faq__question:hover {
+      color: var(--faq-accent);
+    }
+
+    #product-faq-{{ section.id }} .product-faq__question span p {
+      margin: 0;
+      display: inline;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__chevron-wrap {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--faq-accent);
+      color: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__item[open] .product-faq__chevron-wrap {
+      transform: rotate(180deg);
+    }
+
+    #product-faq-{{ section.id }} .product-faq__chevron-wrap svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__answer {
+      padding: 0 0 20px 0;
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--faq-text);
+      opacity: 0.85;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__answer p {
+      margin: 0 0 10px 0;
+    }
+
+    #product-faq-{{ section.id }} .product-faq__answer p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      #product-faq-{{ section.id }} .product-faq__heading {
+        font-size: 22px;
+      }
+
+      #product-faq-{{ section.id }} .product-faq__question {
+        font-size: 14px;
+        padding: 16px 0;
+      }
+
+      #product-faq-{{ section.id }} .product-faq__answer {
+        font-size: 14px;
+      }
+
+      #product-faq-{{ section.id }} .product-faq__chevron-wrap {
+        width: 24px;
+        height: 24px;
+      }
+
+      #product-faq-{{ section.id }} .product-faq__chevron-wrap svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  </style>
+
+  <div class="product-faq__container">
+    <div class="product-faq__header">
+      {%- if heading != blank -%}
+        <div class="product-faq__heading">
+          {{ heading }}
+        </div>
+      {%- endif -%}
+
+      {%- if subheading != blank -%}
+        <div class="product-faq__subheading">
+          {{ subheading }}
+        </div>
+      {%- endif -%}
+
+      <div class="product-faq__accent-bar"></div>
+    </div>
 
     <div class="product-faq__list">
-      {%- comment -%} Metafield-wired Q&A pairs {%- endcomment -%}
+      {%- comment -%} Q&A 1 {%- endcomment -%}
       {%- if q1 != blank -%}
-        <details class="product-faq__item">
+        <details class="product-faq__item"{% if open_first %} open{% endif %}>
           <summary class="product-faq__question">
             <span>{{ q1 }}</span>
-            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="product-faq__chevron-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </summary>
           {%- if a1 != blank -%}
-            <div class="product-faq__answer"><p>{{ a1 }}</p></div>
+            <div class="product-faq__answer">{{ a1 }}</div>
           {%- endif -%}
         </details>
       {%- endif -%}
 
+      {%- comment -%} Q&A 2 {%- endcomment -%}
       {%- if q2 != blank -%}
         <details class="product-faq__item">
           <summary class="product-faq__question">
             <span>{{ q2 }}</span>
-            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="product-faq__chevron-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </summary>
           {%- if a2 != blank -%}
-            <div class="product-faq__answer"><p>{{ a2 }}</p></div>
+            <div class="product-faq__answer">{{ a2 }}</div>
           {%- endif -%}
         </details>
       {%- endif -%}
 
+      {%- comment -%} Q&A 3 {%- endcomment -%}
       {%- if q3 != blank -%}
         <details class="product-faq__item">
           <summary class="product-faq__question">
             <span>{{ q3 }}</span>
-            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="product-faq__chevron-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </summary>
           {%- if a3 != blank -%}
-            <div class="product-faq__answer"><p>{{ a3 }}</p></div>
+            <div class="product-faq__answer">{{ a3 }}</div>
           {%- endif -%}
         </details>
       {%- endif -%}
 
+      {%- comment -%} Q&A 4 {%- endcomment -%}
       {%- if q4 != blank -%}
         <details class="product-faq__item">
           <summary class="product-faq__question">
             <span>{{ q4 }}</span>
-            <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="product-faq__chevron-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </summary>
           {%- if a4 != blank -%}
-            <div class="product-faq__answer"><p>{{ a4 }}</p></div>
+            <div class="product-faq__answer">{{ a4 }}</div>
           {%- endif -%}
         </details>
       {%- endif -%}
-
-      {%- comment -%} Hardcoded fallback questions {%- endcomment -%}
-      <details class="product-faq__item">
-        <summary class="product-faq__question">
-          <span>How long does delivery take?</span>
-          <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="product-faq__answer">
-          <p>Orders are processed within 1 to 2 business days. Standard shipping takes 7 to 10 business days to arrive. You will receive a tracking number once your order ships.</p>
-        </div>
-      </details>
-
-      <details class="product-faq__item">
-        <summary class="product-faq__question">
-          <span>What is your return policy?</span>
-          <svg class="product-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="product-faq__answer">
-          <p>We accept returns within 30 days of delivery. Items must be unused and in their original packaging. Contact our support team to start the process.</p>
-        </div>
-      </details>
     </div>
   </div>
 
@@ -124,128 +290,31 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {%- assign faq_items = "" -%}
+        {%- assign faq_json_items = "" -%}
         {%- if q1 != blank and a1 != blank -%}
-          {%- capture item -%}{"@type":"Question","name":{{ q1 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a1 | json }}}}{%- endcapture -%}
-          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
-          {%- assign faq_items = faq_items | append: item -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q1 | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a1 | strip_html | json }}}}{%- endcapture -%}
+          {%- if faq_json_items != "" -%}{%- assign faq_json_items = faq_json_items | append: "," -%}{%- endif -%}
+          {%- assign faq_json_items = faq_json_items | append: item -%}
         {%- endif -%}
         {%- if q2 != blank and a2 != blank -%}
-          {%- capture item -%}{"@type":"Question","name":{{ q2 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a2 | json }}}}{%- endcapture -%}
-          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
-          {%- assign faq_items = faq_items | append: item -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q2 | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a2 | strip_html | json }}}}{%- endcapture -%}
+          {%- if faq_json_items != "" -%}{%- assign faq_json_items = faq_json_items | append: "," -%}{%- endif -%}
+          {%- assign faq_json_items = faq_json_items | append: item -%}
         {%- endif -%}
         {%- if q3 != blank and a3 != blank -%}
-          {%- capture item -%}{"@type":"Question","name":{{ q3 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a3 | json }}}}{%- endcapture -%}
-          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
-          {%- assign faq_items = faq_items | append: item -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q3 | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a3 | strip_html | json }}}}{%- endcapture -%}
+          {%- if faq_json_items != "" -%}{%- assign faq_json_items = faq_json_items | append: "," -%}{%- endif -%}
+          {%- assign faq_json_items = faq_json_items | append: item -%}
         {%- endif -%}
         {%- if q4 != blank and a4 != blank -%}
-          {%- capture item -%}{"@type":"Question","name":{{ q4 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a4 | json }}}}{%- endcapture -%}
-          {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
-          {%- assign faq_items = faq_items | append: item -%}
+          {%- capture item -%}{"@type":"Question","name":{{ q4 | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a4 | strip_html | json }}}}{%- endcapture -%}
+          {%- if faq_json_items != "" -%}{%- assign faq_json_items = faq_json_items | append: "," -%}{%- endif -%}
+          {%- assign faq_json_items = faq_json_items | append: item -%}
         {%- endif -%}
-        {%- capture hardcoded_1 -%}{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Orders are processed within 1 to 2 business days. Standard shipping takes 7 to 10 business days to arrive."}}{%- endcapture -%}
-        {%- if faq_items != "" -%}{%- assign faq_items = faq_items | append: "," -%}{%- endif -%}
-        {%- assign faq_items = faq_items | append: hardcoded_1 -%}
-        {%- capture hardcoded_2 -%}{"@type":"Question","name":"What is your return policy?","acceptedAnswer":{"@type":"Answer","text":"We accept returns within 30 days of delivery. Items must be unused and in their original packaging."}}{%- endcapture -%}
-        {%- assign faq_items = faq_items | append: "," | append: hardcoded_2 -%}
-        {{ faq_items }}
+        {{ faq_json_items }}
       ]
     }
   </script>
-
-  <style>
-    .product-faq__container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .product-faq__heading {
-      font-family: var(--font-heading, Montserrat, sans-serif);
-      font-size: 28px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: center;
-      margin: 0 0 8px 0;
-    }
-
-    .product-faq__subheading {
-      font-family: var(--font-body, 'Nunito Sans', sans-serif);
-      font-size: 15px;
-      text-align: center;
-      opacity: 0.7;
-      margin: 0 0 32px 0;
-    }
-
-    .product-faq__list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-faq__item {
-      border-bottom: 1px solid rgba(0,0,0,0.1);
-    }
-
-    .product-faq__item:first-child {
-      border-top: 1px solid rgba(0,0,0,0.1);
-    }
-
-    .product-faq__question {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 0;
-      cursor: pointer;
-      font-family: var(--font-heading, Montserrat, sans-serif);
-      font-size: 15px;
-      font-weight: 600;
-      list-style: none;
-      gap: 16px;
-    }
-
-    .product-faq__question::-webkit-details-marker {
-      display: none;
-    }
-
-    .product-faq__chevron {
-      flex-shrink: 0;
-      transition: transform 0.3s ease;
-    }
-
-    .product-faq__item[open] .product-faq__chevron {
-      transform: rotate(180deg);
-    }
-
-    .product-faq__answer {
-      padding: 0 0 18px 0;
-      font-family: var(--font-body, 'Nunito Sans', sans-serif);
-      font-size: 15px;
-      line-height: 1.7;
-      opacity: 0.85;
-    }
-
-    .product-faq__answer p {
-      margin: 0;
-    }
-
-    @media (max-width: 768px) {
-      .product-faq__heading {
-        font-size: 22px;
-      }
-
-      .product-faq__question {
-        font-size: 14px;
-        padding: 14px 0;
-      }
-
-      .product-faq__answer {
-        font-size: 14px;
-      }
-    }
-  </style>
 </section>
 {%- endif -%}
 
@@ -256,28 +325,38 @@
   "class": "section-product-faq",
   "settings": [
     {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Got Questions?"
+      "type": "header",
+      "content": "Section Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Got Questions?</p>"
+    },
+    {
+      "type": "richtext",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Find answers below or contact our support team."
+      "default": "<p>Find answers below or contact our support team.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": false
     },
     {
       "type": "header",
       "content": "Question 1"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_q1",
       "label": "Question 1"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_a1",
       "label": "Answer 1"
     },
@@ -286,12 +365,12 @@
       "content": "Question 2"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_q2",
       "label": "Question 2"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_a2",
       "label": "Answer 2"
     },
@@ -300,12 +379,12 @@
       "content": "Question 3"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_q3",
       "label": "Question 3"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_a3",
       "label": "Answer 3"
     },
@@ -314,30 +393,52 @@
       "content": "Question 4"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_q4",
       "label": "Question 4"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "faq_a4",
       "label": "Answer 4"
     },
     {
       "type": "header",
-      "content": "Style"
+      "content": "Colors"
     },
     {
       "type": "color",
       "id": "background_color",
       "label": "Background Color",
-      "default": "#ffffff"
+      "default": "#f9f7f3"
     },
     {
       "type": "color",
       "id": "text_color",
       "label": "Text Color",
-      "default": "#1d1d1d"
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1B4965"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#2C5F2D"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e0dcd5"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
     },
     {
       "type": "range",
@@ -347,7 +448,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "default": 40
+      "default": 48
     },
     {
       "type": "range",

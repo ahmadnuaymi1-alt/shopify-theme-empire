@@ -1,0 +1,102 @@
+{%- comment -%}
+  Trust Badges Block — self-contained with inline SVG icons.
+  For use in custom-liquid blocks: {% render 'trust-badges-block' %}
+{%- endcomment -%}
+
+{%- assign tb_uid = 'tb-' | append: section.id | append: '-badges' -%}
+
+<style>
+  #{{ tb_uid }} {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+  #{{ tb_uid }} .tb-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    flex: 1 1 0;
+    text-align: center;
+    padding-inline: 0.5rem;
+    border-inline-end: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  #{{ tb_uid }} .tb-cell:last-child {
+    border-inline-end: none;
+  }
+  #{{ tb_uid }} .tb-cell__icon {
+    flex-shrink: 0;
+    margin-block-end: 0.15rem;
+    color: #1B4965;
+  }
+  #{{ tb_uid }} .tb-cell__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  #{{ tb_uid }} .tb-cell__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  #{{ tb_uid }} .tb-cell__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: inherit;
+    line-height: 1.2;
+  }
+  #{{ tb_uid }} .tb-cell__desc {
+    font-size: 11px;
+    color: inherit;
+    opacity: 0.55;
+    line-height: 1.2;
+  }
+  @media (max-width: 480px) {
+    #{{ tb_uid }} .tb-cell__title { font-size: 11px; }
+    #{{ tb_uid }} .tb-cell__desc { font-size: 10px; }
+    #{{ tb_uid }} .tb-cell__icon svg { width: 22px; height: 22px; }
+  }
+</style>
+
+<div id="{{ tb_uid }}">
+  <div class="tb-cell">
+    <span class="tb-cell__icon">
+      <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23.25 13.5V6a1.5 1.5 0 0 0-1.5-1.5h-12A1.5 1.5 0 0 0 8.25 6v6m0 0V6h-3a4.5 4.5 0 0 0-4.5 4.5v6a1.5 1.5 0 0 0 1.5 1.5H3" stroke-linecap="round" stroke-linejoin="round"/><path d=".75 12h3a1.5 1.5 0 0 0 1.5-1.5V6" stroke-linecap="round" stroke-linejoin="round"/><path clip-rule="evenodd" d="M7.5 19.5a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Zm12 0a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18h3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="tb-cell__text">
+      <span class="tb-cell__title">Free Shipping</span>
+      <span class="tb-cell__desc">On all orders</span>
+    </div>
+  </div>
+
+  <div class="tb-cell">
+    <span class="tb-cell__icon">
+      <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m1.25 15.08 2.207-3.384 3.385 2.206" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.13 2.5a9.525 9.525 0 1 1 0 19.049 9.68 9.68 0 0 1-9.673-9.853" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="tb-cell__text">
+      <span class="tb-cell__title">30-Day Returns</span>
+      <span class="tb-cell__desc">Hassle-free</span>
+    </div>
+  </div>
+
+  <div class="tb-cell">
+    <span class="tb-cell__icon">
+      <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 23.25a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 7.5 1.875-1.875M19.5 5.25l.75.75M12 5.25V.75m2.25 0h-4.5M12 15l-3.75-4.151" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="tb-cell__text">
+      <span class="tb-cell__title">Ships in 24hrs</span>
+      <span class="tb-cell__desc">Fast processing</span>
+    </div>
+  </div>
+
+  <div class="tb-cell">
+    <span class="tb-cell__icon">
+      <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12.75 15.75h3v4.5l4.5-4.5h1.494c.832 0 1.506-.674 1.506-1.506V2.25a1.5 1.5 0 0 0-1.5-1.5h-12a1.5 1.5 0 0 0-1.5 1.5v4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.875 7.875a.375.375 0 1 0 0 .75.375.375 0 0 0 0-.75m-7.5 0a.375.375 0 1 0 0 .75.375.375 0 0 0 0-.75m3.75 0a.375.375 0 1 0 0 .75.375.375 0 0 0 0-.75" stroke-linecap="round" stroke-linejoin="round"/><path clip-rule="evenodd" d="M6.75 16.5a3.375 3.375 0 1 0 0-6.75 3.375 3.375 0 0 0 0 6.75Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.75 23.25a6.054 6.054 0 0 0-12 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="tb-cell__text">
+      <span class="tb-cell__title">24/7 Support</span>
+      <span class="tb-cell__desc">Always here to help</span>
+    </div>
+  </div>
+</div>

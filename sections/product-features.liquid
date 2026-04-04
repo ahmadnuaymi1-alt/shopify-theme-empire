@@ -2,7 +2,9 @@
   assign heading = section.settings.heading
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
+  assign heading_color = section.settings.heading_color
   assign icon_color = section.settings.icon_color
+  assign divider_color = section.settings.divider_color
   assign cols = section.settings.columns_desktop
   assign pt = section.settings.padding_top
   assign pb = section.settings.padding_bottom
@@ -31,138 +33,244 @@
   id="product-features-{{ section.id }}"
   class="product-features"
   style="
-    background-color: {{ bg_color }};
-    color: {{ text_color }};
-    padding-top: {{ pt }}px;
-    padding-bottom: {{ pb }}px;
+    --pf-bg: {{ bg_color }};
+    --pf-text: {{ text_color }};
+    --pf-heading: {{ heading_color }};
+    --pf-icon: {{ icon_color }};
+    --pf-divider: {{ divider_color }};
+    --pf-pt: {{ pt }}px;
+    --pf-pb: {{ pb }}px;
   "
 >
-  <div class="product-features__container">
-    {%- if heading != blank -%}
-      <h2 class="product-features__heading" style="color: {{ text_color }};">
-        {{ heading }}
-      </h2>
-    {%- endif -%}
-
-    <div class="product-features__grid product-features__grid--{{ cols }}-col">
-      {%- assign features = "1,2,3,4,5,6" | split: "," -%}
-      {%- for i in features -%}
-        {%- case i -%}
-          {%- when "1" -%}{%- assign fh = f1_h -%}{%- assign fb = f1_b -%}
-          {%- when "2" -%}{%- assign fh = f2_h -%}{%- assign fb = f2_b -%}
-          {%- when "3" -%}{%- assign fh = f3_h -%}{%- assign fb = f3_b -%}
-          {%- when "4" -%}{%- assign fh = f4_h -%}{%- assign fb = f4_b -%}
-          {%- when "5" -%}{%- assign fh = f5_h -%}{%- assign fb = f5_b -%}
-          {%- when "6" -%}{%- assign fh = f6_h -%}{%- assign fb = f6_b -%}
-        {%- endcase -%}
-
-        {%- if fh != blank -%}
-          <div class="product-features__item">
-            <div class="product-features__icon" style="color: {{ icon_color }};">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-            </div>
-            <h3 class="product-features__item-heading" style="color: {{ text_color }};">
-              {{ fh }}
-            </h3>
-            {%- if fb != blank -%}
-              <p class="product-features__item-body" style="color: {{ text_color }};">
-                {{ fb }}
-              </p>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-  </div>
-
   <style>
-    .product-features__container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
+    #product-features-{{ section.id }} {
+      background-color: var(--pf-bg);
+      color: var(--pf-text);
+      padding-top: var(--pf-pt);
+      padding-bottom: var(--pf-pb);
+      width: 100%;
     }
 
-    .product-features__heading {
+    #product-features-{{ section.id }} .product-features__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    #product-features-{{ section.id }} .product-features__section-heading {
+      color: var(--pf-heading);
       font-family: var(--font-heading, Montserrat, sans-serif);
       font-size: 28px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       text-align: center;
-      margin: 0 0 40px 0;
+      margin: 0 0 12px 0;
+      line-height: 1.3;
     }
 
-    .product-features__grid {
+    #product-features-{{ section.id }} .product-features__section-heading p {
+      margin: 0;
+    }
+
+    #product-features-{{ section.id }} .product-features__divider {
+      width: 48px;
+      height: 3px;
+      background-color: var(--pf-icon);
+      margin: 0 auto 44px auto;
+      border-radius: 2px;
+    }
+
+    #product-features-{{ section.id }} .product-features__grid {
       display: grid;
-      gap: 40px 32px;
+      gap: 40px 36px;
     }
 
-    .product-features__grid--3-col {
+    #product-features-{{ section.id }} .product-features__grid--3-col {
       grid-template-columns: repeat(3, 1fr);
     }
 
-    .product-features__grid--2-col {
+    #product-features-{{ section.id }} .product-features__grid--2-col {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .product-features__item {
+    #product-features-{{ section.id }} .product-features__item {
       text-align: center;
+      padding: 28px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--pf-divider);
+      background-color: rgba(255,255,255,0.6);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
     }
 
-    .product-features__icon {
-      margin-bottom: 16px;
+    #product-features-{{ section.id }} .product-features__item:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    #product-features-{{ section.id }} .product-features__icon {
       display: flex;
       justify-content: center;
+      align-items: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px auto;
+      background-color: var(--pf-icon);
+      border-radius: 50%;
+      color: #ffffff;
     }
 
-    .product-features__icon svg {
-      width: 32px;
-      height: 32px;
+    #product-features-{{ section.id }} .product-features__icon svg {
+      width: 22px;
+      height: 22px;
     }
 
-    .product-features__item-heading {
+    #product-features-{{ section.id }} .product-features__item-heading {
+      color: var(--pf-heading);
       font-family: var(--font-heading, Montserrat, sans-serif);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin: 0 0 8px 0;
+      letter-spacing: 0.02em;
+      margin: 0 0 10px 0;
+      line-height: 1.3;
     }
 
-    .product-features__item-body {
+    #product-features-{{ section.id }} .product-features__item-heading p {
+      margin: 0;
+    }
+
+    #product-features-{{ section.id }} .product-features__item-body {
+      color: var(--pf-text);
       font-family: var(--font-body, 'Nunito Sans', sans-serif);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       margin: 0;
       opacity: 0.8;
     }
 
+    #product-features-{{ section.id }} .product-features__item-body p {
+      margin: 0;
+    }
+
     @media (max-width: 768px) {
-      .product-features__grid--3-col,
-      .product-features__grid--2-col {
+      #product-features-{{ section.id }} .product-features__grid--3-col,
+      #product-features-{{ section.id }} .product-features__grid--2-col {
         grid-template-columns: repeat(2, 1fr);
-        gap: 28px 20px;
+        gap: 20px 16px;
       }
 
-      .product-features__heading {
+      #product-features-{{ section.id }} .product-features__section-heading {
         font-size: 22px;
-        margin-bottom: 28px;
       }
 
-      .product-features__item-body {
+      #product-features-{{ section.id }} .product-features__divider {
+        margin-bottom: 32px;
+      }
+
+      #product-features-{{ section.id }} .product-features__item {
+        padding: 20px 14px;
+      }
+
+      #product-features-{{ section.id }} .product-features__item-body {
         display: none;
       }
     }
 
     @media (max-width: 480px) {
-      .product-features__grid--3-col,
-      .product-features__grid--2-col {
+      #product-features-{{ section.id }} .product-features__grid--3-col,
+      #product-features-{{ section.id }} .product-features__grid--2-col {
         grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
+
+  <div class="product-features__container">
+    {%- if heading != blank -%}
+      <div class="product-features__section-heading">
+        {{ heading }}
+      </div>
+      <div class="product-features__divider"></div>
+    {%- endif -%}
+
+    <div class="product-features__grid product-features__grid--{{ cols }}-col">
+      {%- comment -%} Feature 1 {%- endcomment -%}
+      {%- if f1_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f1_h }}</div>
+          {%- if f1_b != blank -%}
+            <div class="product-features__item-body">{{ f1_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Feature 2 {%- endcomment -%}
+      {%- if f2_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f2_h }}</div>
+          {%- if f2_b != blank -%}
+            <div class="product-features__item-body">{{ f2_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Feature 3 {%- endcomment -%}
+      {%- if f3_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f3_h }}</div>
+          {%- if f3_b != blank -%}
+            <div class="product-features__item-body">{{ f3_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Feature 4 {%- endcomment -%}
+      {%- if f4_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f4_h }}</div>
+          {%- if f4_b != blank -%}
+            <div class="product-features__item-body">{{ f4_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Feature 5 {%- endcomment -%}
+      {%- if f5_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f5_h }}</div>
+          {%- if f5_b != blank -%}
+            <div class="product-features__item-body">{{ f5_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Feature 6 {%- endcomment -%}
+      {%- if f6_h != blank -%}
+        <div class="product-features__item">
+          <div class="product-features__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="product-features__item-heading">{{ f6_h }}</div>
+          {%- if f6_b != blank -%}
+            <div class="product-features__item-body">{{ f6_b }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
 </section>
 {%- endif -%}
 
@@ -173,22 +281,26 @@
   "class": "section-product-features",
   "settings": [
     {
-      "type": "text",
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "richtext",
       "id": "heading",
       "label": "Section Heading",
-      "default": "Product Highlights"
+      "default": "<p>Product Highlights</p>"
     },
     {
       "type": "header",
       "content": "Feature 1"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_1_header",
       "label": "Feature 1 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_1_body",
       "label": "Feature 1 Body"
     },
@@ -197,12 +309,12 @@
       "content": "Feature 2"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_2_header",
       "label": "Feature 2 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_2_body",
       "label": "Feature 2 Body"
     },
@@ -211,12 +323,12 @@
       "content": "Feature 3"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_3_header",
       "label": "Feature 3 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_3_body",
       "label": "Feature 3 Body"
     },
@@ -225,12 +337,12 @@
       "content": "Feature 4"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_4_header",
       "label": "Feature 4 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_4_body",
       "label": "Feature 4 Body"
     },
@@ -239,12 +351,12 @@
       "content": "Feature 5"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_5_header",
       "label": "Feature 5 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_5_body",
       "label": "Feature 5 Body"
     },
@@ -253,18 +365,18 @@
       "content": "Feature 6"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_6_header",
       "label": "Feature 6 Header"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "feature_6_body",
       "label": "Feature 6 Body"
     },
     {
       "type": "header",
-      "content": "Style"
+      "content": "Layout"
     },
     {
       "type": "select",
@@ -277,6 +389,10 @@
       "default": "3"
     },
     {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "type": "color",
       "id": "background_color",
       "label": "Background Color",
@@ -286,13 +402,29 @@
       "type": "color",
       "id": "text_color",
       "label": "Text Color",
-      "default": "#1d1d1d"
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1B4965"
     },
     {
       "type": "color",
       "id": "icon_color",
-      "label": "Icon Color",
-      "default": "#046e82"
+      "label": "Icon Background Color",
+      "default": "#2C5F2D"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Card Border Color",
+      "default": "#e8e4de"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
     },
     {
       "type": "range",

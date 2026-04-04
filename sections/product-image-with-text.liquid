@@ -5,133 +5,174 @@
   assign image_position = section.settings.image_position
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
+  assign heading_color = section.settings.heading_color
+  assign accent_color = section.settings.accent_color
   assign pt = section.settings.padding_top
   assign pb = section.settings.padding_bottom
+  assign border_radius = section.settings.image_border_radius
+  assign image_shadow = section.settings.image_shadow
 -%}
 
 {%- if heading != blank or body != blank or image != blank -%}
 <section
-  id="product-image-with-text-{{ section.id }}"
+  id="product-iwt-{{ section.id }}"
   class="product-iwt"
   style="
-    background-color: {{ bg_color }};
-    color: {{ text_color }};
-    padding-top: {{ pt }}px;
-    padding-bottom: {{ pb }}px;
+    --iwt-bg: {{ bg_color }};
+    --iwt-text: {{ text_color }};
+    --iwt-heading: {{ heading_color }};
+    --iwt-accent: {{ accent_color }};
+    --iwt-radius: {{ border_radius }}px;
+    --iwt-pt: {{ pt }}px;
+    --iwt-pb: {{ pb }}px;
   "
 >
+  <style>
+    #product-iwt-{{ section.id }} {
+      background-color: var(--iwt-bg);
+      color: var(--iwt-text);
+      padding-top: var(--iwt-pt);
+      padding-bottom: var(--iwt-pb);
+      width: 100%;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__container--reverse {
+      direction: rtl;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__container--reverse > * {
+      direction: ltr;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__media {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--iwt-radius);
+      {%- if image_shadow != 'none' -%}
+        box-shadow: {{ image_shadow }};
+      {%- endif -%}
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: var(--iwt-radius);
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__content {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__accent-bar {
+      width: 48px;
+      height: 3px;
+      background-color: var(--iwt-accent);
+      margin-bottom: 20px;
+      border-radius: 2px;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__heading {
+      color: var(--iwt-heading);
+      font-family: var(--font-heading, Montserrat, sans-serif);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      margin: 0 0 24px 0;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__heading p {
+      margin: 0;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__body {
+      color: var(--iwt-text);
+      font-family: var(--font-body, 'Nunito Sans', sans-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__body p {
+      margin: 0 0 14px 0;
+    }
+
+    #product-iwt-{{ section.id }} .product-iwt__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      #product-iwt-{{ section.id }} .product-iwt__container,
+      #product-iwt-{{ section.id }} .product-iwt__container--reverse {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        direction: ltr;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__heading {
+        font-size: 24px;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__body {
+        font-size: 15px;
+      }
+
+      #product-iwt-{{ section.id }} .product-iwt__media {
+        order: -1;
+      }
+    }
+  </style>
+
   <div class="product-iwt__container{% if image_position == 'right' %} product-iwt__container--reverse{% endif %}">
     {%- if image != blank -%}
       <div class="product-iwt__media">
         <img
-          src="{{ image | image_url: width: 800 }}"
+          src="{{ image | image_url: width: 900 }}"
           srcset="
             {{ image | image_url: width: 400 }} 400w,
             {{ image | image_url: width: 600 }} 600w,
-            {{ image | image_url: width: 800 }} 800w,
-            {{ image | image_url: width: 1000 }} 1000w
+            {{ image | image_url: width: 900 }} 900w,
+            {{ image | image_url: width: 1200 }} 1200w
           "
           sizes="(max-width: 768px) 100vw, 50vw"
           alt="{{ image.alt | escape }}"
           loading="lazy"
           width="{{ image.width }}"
           height="{{ image.height }}"
-          style="border-radius: 8px; box-shadow: 0 0 8px 2px rgba(0,0,0,0.08);"
         />
       </div>
     {%- endif -%}
 
-    <div class="product-iwt__text">
+    <div class="product-iwt__content">
+      <div class="product-iwt__accent-bar"></div>
+
       {%- if heading != blank -%}
-        <h2 class="product-iwt__heading" style="color: {{ text_color }};">
+        <div class="product-iwt__heading">
           {{ heading }}
-        </h2>
+        </div>
       {%- endif -%}
 
       {%- if body != blank -%}
-        <div class="product-iwt__body" style="color: {{ text_color }};">
+        <div class="product-iwt__body">
           {{ body }}
         </div>
       {%- endif -%}
     </div>
   </div>
-
-  <style>
-    .product-iwt {
-      width: 100%;
-    }
-
-    .product-iwt__container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 60px;
-    }
-
-    .product-iwt__container--reverse {
-      flex-direction: row-reverse;
-    }
-
-    .product-iwt__media {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .product-iwt__media img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    .product-iwt__text {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .product-iwt__heading {
-      font-family: var(--font-heading, Montserrat, sans-serif);
-      font-size: 28px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin: 0 0 20px 0;
-      line-height: 1.3;
-    }
-
-    .product-iwt__body {
-      font-family: var(--font-body, 'Nunito Sans', sans-serif);
-      font-size: 16px;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .product-iwt__body p {
-      margin: 0 0 12px 0;
-    }
-
-    .product-iwt__body p:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 768px) {
-      .product-iwt__container,
-      .product-iwt__container--reverse {
-        flex-direction: column;
-        gap: 30px;
-      }
-
-      .product-iwt__heading {
-        font-size: 22px;
-      }
-
-      .product-iwt__body {
-        font-size: 15px;
-      }
-    }
-  </style>
 </section>
 {%- endif -%}
 
@@ -142,16 +183,20 @@
   "class": "section-product-image-with-text",
   "settings": [
     {
-      "type": "text",
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "About This Product"
+      "default": "<p>About This Product</p>"
     },
     {
       "type": "richtext",
       "id": "body",
       "label": "Body Text",
-      "default": "<p>Add a description about this product.</p>"
+      "default": "<p>Add a description about this product. This field supports dynamic sources from product metafields.</p>"
     },
     {
       "type": "image_picker",
@@ -169,6 +214,36 @@
       "default": "right"
     },
     {
+      "type": "header",
+      "content": "Image Style"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image Border Radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "image_shadow",
+      "label": "Image Shadow",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "0 2px 8px rgba(0,0,0,0.08)", "label": "Subtle" },
+        { "value": "0 4px 16px rgba(0,0,0,0.12)", "label": "Medium" },
+        { "value": "0 8px 24px rgba(0,0,0,0.16)", "label": "Strong" }
+      ],
+      "default": "0 2px 8px rgba(0,0,0,0.08)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "type": "color",
       "id": "background_color",
       "label": "Background Color",
@@ -178,7 +253,23 @@
       "type": "color",
       "id": "text_color",
       "label": "Text Color",
-      "default": "#1d1d1d"
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1B4965"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Bar Color",
+      "default": "#2C5F2D"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
     },
     {
       "type": "range",

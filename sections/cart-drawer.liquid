@@ -1,0 +1,245 @@
+<cart-drawer class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__overlay" data-cart-drawer-overlay></div>
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">
+        Your Cart
+        <span class="cart-drawer__count" data-cart-drawer-count>
+          {%- if cart.item_count > 0 -%}({{ cart.item_count }}){%- endif -%}
+        </span>
+      </h2>
+      <button class="cart-drawer__close" type="button" aria-label="Close cart" data-cart-drawer-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5L5 15M5 5l10 10"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" data-cart-drawer-body>
+      {%- if cart.item_count > 0 -%}
+        <div class="cart-drawer__items" data-cart-drawer-items>
+          {%- for item in cart.items -%}
+            <div class="cart-drawer-item" data-cart-item data-line-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="cart-drawer-item__image">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="60" height="60" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="cart-drawer-item__details">
+                <a href="{{ item.url }}" class="cart-drawer-item__title">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <span class="cart-drawer-item__variant">{{ item.variant.title }}</span>
+                {%- endunless -%}
+                <div class="cart-drawer-item__bottom">
+                  <div class="cart-drawer-item__qty">
+                    <button class="cart-drawer-item__qty-btn" data-qty-minus aria-label="Decrease quantity">-</button>
+                    <span class="cart-drawer-item__qty-value" data-qty-value>{{ item.quantity }}</span>
+                    <button class="cart-drawer-item__qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
+                  </div>
+                  <span class="cart-drawer-item__price money">{{ item.final_line_price | money }}</span>
+                </div>
+              </div>
+              <button class="cart-drawer-item__remove" data-remove-item aria-label="Remove {{ item.title | escape }}">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 3.5L3.5 10.5M3.5 3.5l7 7"/></svg>
+              </button>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="cart-drawer__empty" data-cart-drawer-empty>
+          <p>Your cart is empty</p>
+          <button class="cart-drawer__continue" type="button" data-cart-drawer-close>Continue Shopping</button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__footer" data-cart-drawer-footer {% if cart.item_count == 0 %}style="display:none"{% endif %}>
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span class="cart-drawer__subtotal-value money" data-cart-drawer-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p class="cart-drawer__taxes-note">Taxes and shipping calculated at checkout</p>
+      <div class="cart-drawer__buttons">
+        <a href="{{ routes.cart_url }}" class="cart-drawer__btn cart-drawer__btn--secondary">View Cart</a>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="cart-drawer__btn cart-drawer__btn--primary">Checkout</button>
+        </form>
+      </div>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <div class="cart-drawer__payment-icons">
+          <ul class="cart-drawer__payment-list" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</cart-drawer>
+
+<style>
+  .cart-drawer { position: fixed; inset: 0; z-index: 99999; pointer-events: none; visibility: hidden; }
+  .cart-drawer.is-open { pointer-events: auto; visibility: visible; }
+
+  .cart-drawer__overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.4);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .cart-drawer.is-open .cart-drawer__overlay { opacity: 1; }
+
+  .cart-drawer__panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 420px; max-width: 90vw;
+    background: #fff;
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  }
+  .cart-drawer.is-open .cart-drawer__panel { transform: translateX(0); }
+
+  .cart-drawer__header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+    flex-shrink: 0;
+  }
+  .cart-drawer__title {
+    font-size: 1.125rem; font-weight: 700; margin: 0;
+    font-family: var(--element-text-font-family--heading, inherit);
+  }
+  .cart-drawer__count { font-weight: 400; color: #888; font-size: 0.875rem; }
+  .cart-drawer__close {
+    background: none; border: none; cursor: pointer; padding: 0.25rem;
+    color: #333; transition: color 0.2s;
+  }
+  .cart-drawer__close:hover { color: #000; }
+
+  .cart-drawer__body {
+    flex: 1; overflow-y: auto; padding: 1rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cart-drawer__empty {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; gap: 1rem; text-align: center;
+    color: #666;
+  }
+  .cart-drawer__continue {
+    background: #2C5F2D; color: #fff; border: none; padding: 0.75rem 2rem;
+    border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.875rem;
+    transition: background 0.2s;
+  }
+  .cart-drawer__continue:hover { background: #245024; }
+
+  .cart-drawer__items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .cart-drawer-item {
+    display: flex; gap: 0.75rem; padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0; position: relative;
+  }
+  .cart-drawer-item__image {
+    width: 70px; height: 70px; flex-shrink: 0;
+    border-radius: 6px; overflow: hidden; background: #f5f5f5;
+  }
+  .cart-drawer-item__image img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .cart-drawer-item__details {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  }
+  .cart-drawer-item__title {
+    font-size: 0.8125rem; font-weight: 600; color: #1d1d1d;
+    text-decoration: none; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cart-drawer-item__variant {
+    font-size: 0.75rem; color: #888; margin-top: 0.15rem;
+  }
+  .cart-drawer-item__bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+  .cart-drawer-item__qty {
+    display: flex; align-items: center; border: 1px solid #ddd; border-radius: 4px;
+  }
+  .cart-drawer-item__qty-btn {
+    background: none; border: none; width: 28px; height: 28px;
+    cursor: pointer; font-size: 1rem; color: #333;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .cart-drawer-item__qty-btn:hover { background: #f0f0f0; }
+  .cart-drawer-item__qty-value {
+    width: 28px; text-align: center; font-size: 0.8125rem; font-weight: 600;
+  }
+  .cart-drawer-item__price {
+    font-size: 0.875rem; font-weight: 600; color: #1d1d1d;
+  }
+  .cart-drawer-item__remove {
+    position: absolute; top: 0; right: 0;
+    background: none; border: none; cursor: pointer; padding: 0.25rem;
+    color: #aaa; transition: color 0.2s;
+  }
+  .cart-drawer-item__remove:hover { color: #333; }
+
+  .cart-drawer__footer {
+    flex-shrink: 0; padding: 1.25rem 1.5rem;
+    border-top: 1px solid #e5e5e5; background: #fafafa;
+  }
+  .cart-drawer__subtotal {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.25rem;
+  }
+  .cart-drawer__subtotal span:first-child { font-weight: 600; font-size: 0.9375rem; }
+  .cart-drawer__subtotal-value { font-weight: 700; font-size: 1rem; }
+  .cart-drawer__taxes-note {
+    font-size: 0.6875rem; color: #888; margin: 0 0 1rem;
+  }
+  .cart-drawer__buttons {
+    display: flex; gap: 0.5rem;
+  }
+  .cart-drawer__btn {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 0.75rem 1rem; border-radius: 6px; font-weight: 600;
+    font-size: 0.875rem; text-decoration: none; cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border: none;
+  }
+  .cart-drawer__btn--secondary {
+    background: #fff; color: #1d1d1d;
+    border: 1px solid #ddd;
+  }
+  .cart-drawer__btn--secondary:hover { background: #f5f5f5; }
+  .cart-drawer__btn--primary {
+    background: #2C5F2D; color: #fff; width: 100%;
+    box-shadow: 0 2px 8px rgba(44, 95, 45, 0.25);
+  }
+  .cart-drawer__btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(44, 95, 45, 0.35);
+    background: #245024;
+  }
+
+  .cart-drawer__payment-icons { margin-top: 0.75rem; }
+  .cart-drawer__payment-list {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0.375rem; list-style: none; margin: 0; padding: 0;
+  }
+  .cart-drawer__payment-list svg { height: 20px; width: auto; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .cart-drawer__panel { width: 100%; max-width: 100%; }
+  }
+
+  /* Body scroll lock */
+  body.cart-drawer-open { overflow: hidden; }
+</style>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "limit": 1,
+  "settings": []
+}
+{% endschema %}

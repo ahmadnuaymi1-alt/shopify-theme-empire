@@ -1,0 +1,42 @@
+{%- comment -%}
+  Payment Icons Block — shows enabled payment types under Add to Cart.
+  For use in custom-liquid blocks: {% render 'payment-icons-block' %}
+{%- endcomment -%}
+
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="payment-icons-block">
+    <ul class="payment-icons-block__list" role="list">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag: class: 'payment-icons-block__icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <style>
+    .payment-icons-block {
+      padding: 0;
+    }
+    .payment-icons-block__list {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-evenly;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .payment-icons-block__icon {
+      height: 26px;
+      width: auto;
+      opacity: 0.9;
+    }
+    @media (max-width: 749px) {
+      .payment-icons-block__list {
+        justify-content: center;
+        gap: 0.125rem;
+      }
+      .payment-icons-block__icon {
+        height: 18px;
+      }
+    }
+  </style>
+{%- endif -%}
