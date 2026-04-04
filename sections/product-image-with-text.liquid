@@ -135,10 +135,17 @@
       #shopify-section-{{ section.id }} .image-with-text--reverse > .product-iwt-image {
         order: -1;
       }
-      #shopify-section-{{ section.id }} .product-iwt-image {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
+      {%- if section.settings.mobile_center_image -%}
+        #shopify-section-{{ section.id }} .product-iwt-image {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      {%- else -%}
+        #shopify-section-{{ section.id }} .product-iwt-image {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+      {%- endif -%}
       #shopify-section-{{ section.id }} .product-iwt-image > :is(svg, img) {
         border-radius: {{ section.settings.image_border_radius | default: 12 | at_least: 8 }}px !important;
       }
@@ -223,7 +230,7 @@
 
             {%- when 'heading' -%}
               {%- if block.settings.text != blank -%}
-                <p class="product-iwt-heading product-iwt-block-{{ block.id }}" style="font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+                <p class="{{ block.settings.heading_tag }} product-iwt-heading product-iwt-block-{{ block.id }}" style="font-size: {{ block.settings.font_size }}px;" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
               {%- endif -%}
 
             {%- when 'richtext' -%}
@@ -269,7 +276,31 @@
   "settings": [
     {
       "type": "header",
-      "content": "Image"
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f5f3ed"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1B4965"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent bar color",
+      "default": "#2C5F2D"
     },
     {
       "type": "image_picker",
@@ -280,7 +311,7 @@
       "type": "select",
       "id": "image_fallback",
       "label": "Fallback to product image",
-      "info": "If no image is selected above, use this product image instead.",
+      "info": "If no image is selected above, use this product image instead. Only works on product pages.",
       "default": "none",
       "options": [
         { "value": "none", "label": "None" },
@@ -354,7 +385,8 @@
       "type": "select",
       "id": "image_shadow",
       "label": "Image shadow",
-      "default": "0 0 8px 2px rgba(0,0,0,0.08)",
+      "info": "Adds a shadow around the image to make it pop.",
+      "default": "none",
       "options": [
         { "value": "none", "label": "None" },
         { "value": "0 0 8px 2px rgba(0,0,0,0.08)", "label": "Subtle" },
@@ -371,11 +403,8 @@
       "step": 2,
       "unit": "px",
       "label": "Image border radius",
-      "default": 8
-    },
-    {
-      "type": "header",
-      "content": "Layout"
+      "info": "Rounds the corners of the image.",
+      "default": 0
     },
     {
       "type": "range",
@@ -396,7 +425,7 @@
         { "value": "start", "label": "Left" },
         { "value": "end", "label": "Right" }
       ],
-      "default": "end"
+      "default": "start"
     },
     {
       "type": "select",
@@ -428,7 +457,7 @@
       "step": 4,
       "unit": "px",
       "label": "Gap between image and text",
-      "default": 60
+      "default": 48
     },
     {
       "type": "select",
@@ -439,39 +468,18 @@
         { "value": "md", "label": "Medium" },
         { "value": "lg", "label": "Large" }
       ],
-      "default": "lg"
-    },
-    {
-      "type": "header",
-      "content": "Colors"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background Color",
-      "default": "#f5f3ed"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#3a3a3a"
-    },
-    {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Heading Color",
-      "default": "#1B4965"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Accent Bar Color",
-      "default": "#2C5F2D"
+      "default": "sm"
     },
     {
       "type": "header",
       "content": "Mobile settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_center_image",
+      "label": "Center image on mobile",
+      "info": "Removes left/right padding on mobile so the image is evenly centered.",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -497,7 +505,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Padding Top",
+      "label": "Padding top",
       "min": 0,
       "max": 100,
       "step": 4,
@@ -507,7 +515,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Padding Bottom",
+      "label": "Padding bottom",
       "min": 0,
       "max": 100,
       "step": 4,
@@ -537,6 +545,20 @@
           "id": "text",
           "label": "Text",
           "default": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Style",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h2"
         },
         {
           "type": "range",

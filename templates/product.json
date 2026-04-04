@@ -116,6 +116,7 @@
           "type": "heading",
           "settings": {
             "text": "{{ product.metafields.custom.image_with_text_header.value }}",
+            "heading_tag": "h2",
             "font_size": 30,
             "mobile_font_size": 24
           }
@@ -131,18 +132,22 @@
       },
       "block_order": ["iwt_heading", "iwt_body"],
       "settings": {
-        "image_fallback": "1",
-        "image_position": "end",
-        "image_width": 50,
-        "image_max_height": 800,
-        "image_text_gap": 60,
-        "text_alignment": "start",
-        "text_position": "center",
-        "content_width": "lg",
         "background_color": "#f5f3ed",
         "text_color": "#1d1d1d",
         "heading_color": "#1B4965",
         "accent_color": "#2C5F2D",
+        "image_fallback": "1",
+        "image_max_height": 800,
+        "image_shadow": "none",
+        "image_border_radius": 0,
+        "image_width": 50,
+        "image_position": "end",
+        "text_alignment": "start",
+        "text_position": "center",
+        "image_text_gap": 60,
+        "content_width": "lg",
+        "mobile_center_image": true,
+        "mobile_collapse_text": false,
         "padding_top": 60,
         "padding_bottom": 60
       }
