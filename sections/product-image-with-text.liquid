@@ -41,6 +41,7 @@
   assign pb = section.settings.padding_bottom
   assign border_radius = section.settings.image_border_radius
   assign image_shadow = section.settings.image_shadow
+  assign image_width = section.settings.image_width
 -%}
 
 {%- if heading != blank or body != blank or image != blank -%}
@@ -71,7 +72,7 @@
       margin: 0 auto;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: {{ image_width }}% 1fr;
       align-items: center;
       gap: 60px;
     }
@@ -246,6 +247,17 @@
     {
       "type": "header",
       "content": "Image Style"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Width",
+      "info": "Percentage of the section width the image takes up.",
+      "min": 30,
+      "max": 65,
+      "step": 5,
+      "unit": "%",
+      "default": 50
     },
     {
       "type": "range",
