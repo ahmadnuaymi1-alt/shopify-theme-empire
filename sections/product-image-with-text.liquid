@@ -43,6 +43,9 @@
   assign border_radius = section.settings.image_border_radius
   assign image_shadow = section.settings.image_shadow
   assign img_width = section.settings.image_width
+  if img_width > 70
+    assign img_width = 50
+  endif
   assign img_max_height = section.settings.image_max_height
   assign img_text_gap = section.settings.image_text_gap
   assign text_align = section.settings.text_alignment
