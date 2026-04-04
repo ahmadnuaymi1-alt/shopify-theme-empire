@@ -10,8 +10,6 @@
   assign img_aspect = section.settings.image_aspect_ratio
   assign img_radius = section.settings.image_border_radius
   assign img_shadow = section.settings.image_shadow
-  assign img_width = section.settings.image_width
-  assign img_height = section.settings.image_height
   assign img_pt = section.settings.image_padding_top
   assign img_pr = section.settings.image_padding_right
   assign img_pb = section.settings.image_padding_bottom
@@ -101,7 +99,7 @@
     }
     #pf-{{ section.id }} .pf__grid {
       display: grid;
-      grid-template-columns: 1fr {{ img_width }}px 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 3rem;
       align-items: center;
     }
@@ -116,10 +114,8 @@
     #pf-{{ section.id }} .pf__right { order: 3; }
 
     #pf-{{ section.id }} .pf__image-wrap {
-      width: 100%;
-      {%- if img_height > 0 -%}
-        height: {{ img_height }}px;
-      {%- endif -%}
+      max-width: 100%;
+      margin: 0 auto;
       padding-top: {{ img_pt }}px;
       padding-right: {{ img_pr }}px;
       padding-bottom: {{ img_pb }}px;
@@ -128,11 +124,7 @@
     #pf-{{ section.id }} .pf__image-wrap img,
     #pf-{{ section.id }} .pf__image-wrap svg {
       width: 100%;
-      {%- if img_height > 0 -%}
-        height: 100%;
-      {%- else -%}
-        height: auto;
-      {%- endif -%}
+      height: auto;
       display: block;
       object-fit: cover;
       border-radius: {{ img_radius }}px;
@@ -378,27 +370,6 @@
         { "value": "original", "label": "Original" }
       ],
       "default": "portrait"
-    },
-    {
-      "type": "range",
-      "id": "image_width",
-      "min": 200,
-      "max": 800,
-      "step": 20,
-      "unit": "px",
-      "label": "Image width",
-      "default": 360
-    },
-    {
-      "type": "range",
-      "id": "image_height",
-      "min": 0,
-      "max": 700,
-      "step": 20,
-      "unit": "px",
-      "label": "Image height",
-      "info": "Set to 0 for auto height (keeps original ratio).",
-      "default": 0
     },
     {
       "type": "range",
