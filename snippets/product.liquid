@@ -497,6 +497,115 @@
                 {{ block.settings.text | escape }}
               </a>
 
+            {% when 'trust_badges' %}
+              {%- assign tb_icon_color = block.settings.icon_color -%}
+              {%- assign tb_divider = block.settings.divider_color -%}
+              {%- assign tb_ts = block.settings.title_size -%}
+              {%- assign tb_ds = block.settings.desc_size -%}
+              <style>
+                .tb-inline { display:flex; flex-wrap:wrap; gap:0; padding:0.5rem 0; margin-top:0.5rem; }
+                .tb-inline .tb-cell { display:flex; flex-direction:column; align-items:center; gap:0.15rem; flex:1 1 0; text-align:center; padding-inline:0.5rem; border-inline-end:1px solid {{ tb_divider }}; }
+                .tb-inline .tb-cell:last-child { border-inline-end:none; }
+                .tb-inline .tb-cell__icon { flex-shrink:0; margin-block-end:0.15rem; color:{{ tb_icon_color }}; }
+                .tb-inline .tb-cell__icon svg { width:26px; height:26px; }
+                .tb-inline .tb-cell__title { font-size:{{ tb_ts }}px; font-weight:600; line-height:1.2; }
+                .tb-inline .tb-cell__desc { font-size:{{ tb_ds }}px; opacity:0.55; line-height:1.2; }
+                @media (max-width:480px) {
+                  .tb-inline .tb-cell__title { font-size:{{ tb_ts | minus: 2 }}px; }
+                  .tb-inline .tb-cell__desc { font-size:{{ tb_ds | minus: 1 }}px; }
+                  .tb-inline .tb-cell__icon svg { width:22px; height:22px; }
+                }
+              </style>
+              <div class="tb-inline">
+                {%- for i in (1..4) -%}
+                  {%- assign icon_key = 'icon_' | append: i -%}
+                  {%- assign title_key = 'title_' | append: i -%}
+                  {%- assign desc_key = 'desc_' | append: i -%}
+                  {%- assign tb_icon = block.settings[icon_key] -%}
+                  {%- assign tb_title = block.settings[title_key] -%}
+                  {%- assign tb_desc = block.settings[desc_key] -%}
+                  {%- if tb_title != blank -%}
+                    <div class="tb-cell">
+                      <span class="tb-cell__icon">
+                        {%- case tb_icon -%}
+                          {%- when 'truck' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M23.25 13.5V6a1.5 1.5 0 0 0-1.5-1.5h-12A1.5 1.5 0 0 0 8.25 6v6m0 0V6h-3a4.5 4.5 0 0 0-4.5 4.5v6a1.5 1.5 0 0 0 1.5 1.5H3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="17.25" r="2.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="17.25" r="2.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18h3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'refresh' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m1.25 15.08 2.207-3.384 3.385 2.206" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.13 2.5a9.525 9.525 0 1 1 0 19.049 9.68 9.68 0 0 1-9.673-9.853" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'clock' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14.25" r="9" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 7.5 1.875-1.875M19.5 5.25l.75.75M12 5.25V.75m2.25 0h-4.5M12 15l-3.75-4.151" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'chat' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12.75 15.75h3v4.5l4.5-4.5h1.494c.832 0 1.506-.674 1.506-1.506V2.25a1.5 1.5 0 0 0-1.5-1.5h-12a1.5 1.5 0 0 0-1.5 1.5v4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.75" cy="13.125" r="3.375" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.75 23.25a6.054 6.054 0 0 0-12 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'shield' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.25 4.5 12 .75 3.75 4.5v6.384c0 5.16 3.18 9.768 8.25 11.366 5.07-1.598 8.25-6.206 8.25-11.366V4.5Z" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.25 12 2.5 2.5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'check' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.25" stroke-linecap="round" stroke-linejoin="round"/><path d="m6.75 12.75 3 3 7.5-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'star' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m12 .75 3.614 7.322 8.078 1.174-5.846 5.698 1.38 8.041L12 19.087l-7.226 3.898 1.38-8.04L.308 9.246l8.078-1.175Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'lock' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3.75" y="10.5" width="16.5" height="12" rx="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10.5V6a4.5 4.5 0 1 1 9 0v4.5M12 15v3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'gift' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M.75 8.25h22.5v4.5H.75zM1.5 12.75h21v9.75a.75.75 0 0 1-.75.75H2.25a.75.75 0 0 1-.75-.75v-9.75ZM12 8.25v15" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.25S12 3 8.25 3C6.59 3 5.25 4.007 5.25 5.25S6.59 8.25 8.25 8.25H12Zm0 0S12 3 15.75 3C17.41 3 18.75 4.007 18.75 5.25S17.41 8.25 15.75 8.25H12Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {%- when 'heart' -%}
+                            <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21.35S1.5 14.25 1.5 7.64A5.08 5.08 0 0 1 6.5 2.5c2.04 0 3.9 1.13 4.82 2.84L12 6.48l.68-1.14A5.4 5.4 0 0 1 17.5 2.5a5.08 5.08 0 0 1 5 5.14C22.5 14.25 12 21.35 12 21.35Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {%- endcase -%}
+                      </span>
+                      <div class="tb-cell__text">
+                        <span class="tb-cell__title">{{ tb_title }}</span>
+                        {%- if tb_desc != blank -%}
+                          <span class="tb-cell__desc">{{ tb_desc }}</span>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+
+            {% when 'payment_icons' %}
+              {%- if shop.enabled_payment_types.size > 0 -%}
+                {%- assign pi_height = block.settings.icon_height -%}
+                <style>
+                  .pi-inline { padding:0.25rem 0; }
+                  .pi-inline__list { display:flex; flex-wrap:nowrap; justify-content:space-evenly; list-style:none; margin:0; padding:0; }
+                  .pi-inline__icon { height:{{ pi_height }}px; width:auto; opacity:0.9; }
+                  @media (max-width:749px) {
+                    .pi-inline__list { justify-content:center; gap:0.125rem; }
+                    .pi-inline__icon { height:{{ pi_height | minus: 8 }}px; }
+                  }
+                </style>
+                <div class="pi-inline">
+                  <ul class="pi-inline__list" role="list">
+                    {%- for type in shop.enabled_payment_types -%}
+                      <li>{{ type | payment_type_svg_tag: class: 'pi-inline__icon' }}</li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+            {% when 'quick_features' %}
+              {%- assign qf_color = block.settings.icon_color -%}
+              <style>
+                .qf-inline { display:flex; flex-direction:column; gap:0.35rem; padding:0.5rem 0; }
+                .qf-inline__item { display:flex; align-items:center; gap:0.4rem; font-size:13px; line-height:1.3; }
+                .qf-inline__icon { flex-shrink:0; color:{{ qf_color }}; }
+                .qf-inline__icon svg { width:16px; height:16px; }
+                @media (max-width:480px) { .qf-inline__item { font-size:12px; } }
+              </style>
+              <div class="qf-inline">
+                {%- for i in (1..3) -%}
+                  {%- assign feat_key = 'feature_' | append: i -%}
+                  {%- assign feat_text = block.settings[feat_key] -%}
+                  {%- if feat_text != blank -%}
+                    <div class="qf-inline__item">
+                      <span class="qf-inline__icon">
+                        <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span>{{ feat_text }}</span>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+
             {% when 'request_quote' %}
               {%
                 render 'product-request-form',

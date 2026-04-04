@@ -2,44 +2,63 @@
    GeoWorks Supply — Custom Overrides
    ============================================ */
 
-/* --- Add to Cart Button: Filled with shadow + hover animation --- */
+/* --- Add to Cart Button: Prestige-style dual-gradient animation --- */
 .product-form--atc-button {
-  background-color: #2C5F2D !important;
-  color: #fff !important;
-  border: none !important;
-  box-shadow: 0 4px 14px rgba(44, 95, 45, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  --btn-bg: #2C5F2D;
+  --btn-bg-dark: #1e4420;
+  --btn-text: #fff;
+  background-color: var(--btn-bg) !important;
+  background-image:
+    linear-gradient(var(--btn-bg), var(--btn-bg)),
+    linear-gradient(var(--btn-text), var(--btn-text)) !important;
+  background-size: 101% 101%, 0 101% !important;
+  background-position: right bottom, left bottom !important;
+  background-repeat: no-repeat !important;
+  color: var(--btn-text) !important;
+  border: 2px solid var(--btn-bg) !important;
   border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(44, 95, 45, 0.3);
+  transition:
+    background-size 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    background-position 0.45s step-end,
+    color 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    border-color 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    box-shadow 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
 }
 
 .product-form--atc-button:not(.disabled):hover {
-  transform: translateY(-2px);
+  color: var(--btn-bg) !important;
+  background-size: 0 101%, 101% 101% !important;
+  background-position: left bottom, right bottom !important;
+  border-color: var(--btn-bg) !important;
   box-shadow: 0 8px 22px rgba(44, 95, 45, 0.4);
-  background-color: #245024 !important;
 }
 
 .product-form--atc-button:active {
-  transform: translateY(0);
   box-shadow: 0 2px 8px rgba(44, 95, 45, 0.2);
 }
 
 .product-form--atc-button[disabled] {
   background-color: #ccc !important;
+  background-image: none !important;
+  border-color: #ccc !important;
   box-shadow: none;
-  transform: none;
+  color: #fff !important;
 }
 
 /* Smart payment button override */
 .smart-payment-enabled .product-form--atc-button {
-  background-color: #2C5F2D !important;
-  color: #fff !important;
-  border: none !important;
+  background-color: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  border-color: var(--btn-bg) !important;
 }
 
 .smart-payment-enabled .product-form--atc-button:not(.disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(44, 95, 45, 0.4);
-  background-color: #245024 !important;
+  color: var(--btn-bg) !important;
+  background-size: 0 101%, 101% 101% !important;
+  background-position: left bottom, right bottom !important;
 }
 
 /* --- Hide ATC notification banner (replaced by cart drawer) --- */
