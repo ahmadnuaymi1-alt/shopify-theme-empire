@@ -4,6 +4,14 @@
   assign image = section.settings.image
   assign image_position = section.settings.image_position
 
+  if image == blank
+    assign fb = section.settings.image_fallback
+    if fb != 'none' and product != blank
+      assign fb_idx = fb | plus: 0
+      assign image = product.images[fb_idx]
+    endif
+  endif
+
   assign bg_color = section.settings.background_color
   assign text_color = section.settings.text_color
   assign heading_color = section.settings.heading_color
@@ -239,6 +247,21 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_fallback",
+      "label": "Fallback to product image",
+      "info": "If no image is selected above, use a product image instead.",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "0", "label": "1st product image" },
+        { "value": "1", "label": "2nd product image" },
+        { "value": "2", "label": "3rd product image" },
+        { "value": "3", "label": "4th product image" },
+        { "value": "4", "label": "5th product image" }
+      ]
     },
     {
       "type": "select",
