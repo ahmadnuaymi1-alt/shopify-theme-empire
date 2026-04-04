@@ -10,6 +10,7 @@
   assign img_aspect = section.settings.image_aspect_ratio
   assign img_radius = section.settings.image_border_radius
   assign img_shadow = section.settings.image_shadow
+  assign img_max_w = section.settings.image_max_width
   assign img_pt = section.settings.image_padding_top
   assign img_pr = section.settings.image_padding_right
   assign img_pb = section.settings.image_padding_bottom
@@ -190,6 +191,9 @@
     #pf-{{ section.id }} .pf__right { order: 3; }
 
     #pf-{{ section.id }} .pf__image-wrap {
+      max-width: {{ img_max_w }}px;
+      margin-left: auto;
+      margin-right: auto;
       padding-top: {{ img_pt }}px;
       padding-right: {{ img_pr }}px;
       padding-bottom: {{ img_pb }}px;
@@ -444,6 +448,16 @@
         { "value": "original", "label": "Original" }
       ],
       "default": "portrait"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Image max width",
+      "default": 400
     },
     {
       "type": "range",
