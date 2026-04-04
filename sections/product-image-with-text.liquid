@@ -76,21 +76,25 @@
     }
 
     #product-iwt-{{ section.id }} .product-iwt__media {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--iwt-radius);
+      position: relative !important;
+      overflow: hidden !important;
+      border-radius: var(--iwt-radius) !important;
       {%- if image_shadow != 'none' -%}
-        box-shadow: {{ image_shadow }};
+        box-shadow: {{ image_shadow }} !important;
       {%- endif -%}
     }
 
-    #product-iwt-{{ section.id }} .product-iwt__media img {
-      width: 100%;
-      max-height: {{ img_max_height }}px;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      border-radius: var(--iwt-radius);
+    #product-iwt-{{ section.id }} .product-iwt__media > img,
+    #product-iwt-{{ section.id }} .product-iwt__media > svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: {{ img_max_height }}px !important;
+      height: auto !important;
+      display: block !important;
+      object-fit: cover !important;
+      border-radius: var(--iwt-radius) !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     #product-iwt-{{ section.id }} .product-iwt__content {
