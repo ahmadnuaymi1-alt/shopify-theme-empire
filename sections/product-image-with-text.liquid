@@ -78,14 +78,14 @@
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
-      display: grid;
-      grid-template-columns: {{ img_width }}fr {{ text_rest }}fr;
+      display: grid !important;
+      grid-template-columns: {{ img_width }}fr {{ text_rest }}fr !important;
       align-items: {{ text_pos }};
       gap: var(--iwt-gap);
     }
 
     #product-iwt-{{ section.id }} .product-iwt__container--reverse {
-      grid-template-columns: {{ text_rest }}fr {{ img_width }}fr;
+      grid-template-columns: {{ text_rest }}fr {{ img_width }}fr !important;
     }
 
     #product-iwt-{{ section.id }} .product-iwt__container--reverse > .product-iwt__media {
