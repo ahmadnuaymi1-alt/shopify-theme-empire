@@ -1,12 +1,19 @@
 {%- liquid
   assign has_image = false
+  assign is_png = false
   if section.settings.image != blank
     assign has_image = true
+    if section.settings.image.src contains '.png'
+      assign is_png = true
+    endif
   elsif section.settings.image_fallback != 'none' and product != blank
     assign fi = section.settings.image_fallback | plus: 0
     assign fallback_img = product.images[fi]
     if fallback_img != blank
       assign has_image = true
+      if fallback_img.src contains '.png'
+        assign is_png = true
+      endif
     endif
   endif
 -%}
@@ -22,7 +29,7 @@
     }
 
     #shopify-section-{{ section.id }} .image-with-text {
-      max-width: 1600px;
+      max-width: {{ section.settings.section_width }}px;
       margin: 0 auto;
       padding: 0 24px;
       display: grid !important;
@@ -38,19 +45,46 @@
       padding-left: {{ section.settings.image_padding_left }}px;
     }
 
-    #shopify-section-{{ section.id }} .product-iwt-image > :is(svg, img) {
+    {%- assign ratio_css = '' -%}
+    {%- case section.settings.image_ratio -%}
+      {%- when 'square' -%}{%- assign ratio_css = '1 / 1' -%}
+      {%- when '4-5'    -%}{%- assign ratio_css = '4 / 5' -%}
+      {%- when '3-4'    -%}{%- assign ratio_css = '3 / 4' -%}
+      {%- when '4-3'    -%}{%- assign ratio_css = '4 / 3' -%}
+      {%- when '16-9'   -%}{%- assign ratio_css = '16 / 9' -%}
+      {%- when '2-1'    -%}{%- assign ratio_css = '2 / 1' -%}
+    {%- endcase -%}
+
+    #shopify-section-{{ section.id }} .product-iwt-canvas {
+      {%- if ratio_css != '' -%}
+        aspect-ratio: {{ ratio_css }} !important;
+      {%- endif -%}
+      background-color: {{ section.settings.image_background }};
+      border-radius: {{ section.settings.image_border_radius }}px;
+      overflow: hidden;
+      {%- if section.settings.image_shadow != 'none' -%}
+        box-shadow: {{ section.settings.image_shadow }};
+      {%- endif -%}
+    }
+
+    #shopify-section-{{ section.id }} .product-iwt-canvas[data-square] {
+      aspect-ratio: 1 / 1 !important;
+    }
+
+    #shopify-section-{{ section.id }} .product-iwt-canvas > :is(svg, img) {
       width: 100% !important;
-      max-width: 100% !important;
-      max-height: {{ section.settings.image_max_height }}px !important;
       height: auto !important;
-      object-fit: cover !important;
       display: block !important;
-      border-radius: {{ section.settings.image_border_radius }}px !important;
       margin: 0 !important;
       padding: 0 !important;
-      {%- if section.settings.image_shadow != 'none' -%}
-        box-shadow: {{ section.settings.image_shadow }} !important;
-      {%- endif -%}
+    }
+
+    {%- if ratio_css != '' -%}
+    #shopify-section-{{ section.id }} .product-iwt-canvas > :is(svg, img),
+    {%- endif -%}
+    #shopify-section-{{ section.id }} .product-iwt-canvas[data-square] > :is(svg, img) {
+      height: 100% !important;
+      object-fit: {{ section.settings.image_fit }} !important;
     }
 
     #shopify-section-{{ section.id }} .image-with-text--reverse > .product-iwt-image {
@@ -146,7 +180,7 @@
           padding-right: 1rem;
         }
       {%- endif -%}
-      #shopify-section-{{ section.id }} .product-iwt-image > :is(svg, img) {
+      #shopify-section-{{ section.id }} .product-iwt-canvas {
         border-radius: {{ section.settings.image_border_radius | default: 12 | at_least: 8 }}px !important;
       }
       #shopify-section-{{ section.id }} .product-iwt-content {
@@ -201,21 +235,23 @@
   <div class="product-iwt-section">
     <div class="image-with-text {% if section.settings.image_position == 'end' or section.settings.image_position == 'right' %}image-with-text--reverse{% endif %}">
       <div class="product-iwt-image">
-        {%- if section.settings.image != blank -%}
-          {%- assign sizes = '(max-width: 699px) 100vw, 50vw' -%}
-          {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy' -}}
-        {%- elsif section.settings.image_fallback != 'none' and product != blank -%}
-          {%- assign fi = section.settings.image_fallback | plus: 0 -%}
-          {%- assign fallback_img = product.images[fi] -%}
-          {%- if fallback_img != blank -%}
+        <div class="product-iwt-canvas">
+          {%- if section.settings.image != blank -%}
             {%- assign sizes = '(max-width: 699px) 100vw, 50vw' -%}
-            {{- fallback_img | image_url: width: fallback_img.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy' -}}
+            {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy', crossorigin: 'anonymous' -}}
+          {%- elsif section.settings.image_fallback != 'none' and product != blank -%}
+            {%- assign fi = section.settings.image_fallback | plus: 0 -%}
+            {%- assign fallback_img = product.images[fi] -%}
+            {%- if fallback_img != blank -%}
+              {%- assign sizes = '(max-width: 699px) 100vw, 50vw' -%}
+              {{- fallback_img | image_url: width: fallback_img.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200', loading: 'lazy', crossorigin: 'anonymous' -}}
+            {%- else -%}
+              {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
+            {%- endif -%}
           {%- else -%}
             {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
           {%- endif -%}
-        {%- else -%}
-          {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
-        {%- endif -%}
+        </div>
       </div>
 
       <div class="product-iwt-content">
@@ -265,6 +301,49 @@
       </div>
     </div>
   </div>
+
+  {%- if section.settings.image_ratio == 'auto' -%}
+    <script>
+      (function() {
+        var root = document.getElementById('shopify-section-{{ section.id }}');
+        if (!root) return;
+        var canvas = root.querySelector('.product-iwt-canvas');
+        var img = canvas && canvas.querySelector('img');
+        if (!img) return;
+
+        function detect() {
+          try {
+            var c = document.createElement('canvas');
+            var ctx = c.getContext('2d');
+            c.width = 50;
+            c.height = 50;
+            ctx.drawImage(img, 0, 0, 50, 50);
+            var s = 5;
+            var corners = [
+              ctx.getImageData(0, 0, s, s),
+              ctx.getImageData(45, 0, s, s),
+              ctx.getImageData(0, 45, s, s),
+              ctx.getImageData(45, 45, s, s)
+            ];
+            var white = 0, total = 0;
+            for (var i = 0; i < corners.length; i++) {
+              var d = corners[i].data;
+              for (var j = 0; j < d.length; j += 4) {
+                total++;
+                if (d[j] > 240 && d[j+1] > 240 && d[j+2] > 240) white++;
+              }
+            }
+            if (white / total > 0.8) {
+              canvas.setAttribute('data-square', '');
+            }
+          } catch(e) {}
+        }
+
+        if (img.complete && img.naturalWidth > 0) detect();
+        else img.addEventListener('load', detect);
+      })();
+    </script>
+  {%- endif -%}
 {%- endif -%}
 
 {% schema %}
@@ -323,15 +402,39 @@
       ]
     },
     {
-      "type": "range",
-      "id": "image_max_height",
-      "min": 200,
-      "max": 800,
-      "step": 20,
-      "unit": "px",
-      "label": "Image max height",
-      "info": "Limits how tall the image can be. Set to 800 for no limit.",
-      "default": 800
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "info": "Contain scales the image to fit fully. Cover fills the space and may crop.",
+      "default": "contain",
+      "options": [
+        { "value": "contain", "label": "Contain (show full image)" },
+        { "value": "cover", "label": "Cover (fill and crop)" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "image_background",
+      "label": "Image background",
+      "info": "Background color of the image canvas. Set to white to match most product photos.",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "info": "Auto detects white backgrounds and uses 1:1. Original keeps the image's native aspect ratio. For tall products, pair non-square ratios with 'Contain' image fit to avoid cropping.",
+      "default": "auto",
+      "options": [
+        { "value": "auto",     "label": "Auto (white bg → 1:1)" },
+        { "value": "original", "label": "Original (native)" },
+        { "value": "square",   "label": "Square (1:1)" },
+        { "value": "4-5",      "label": "Portrait (4:5)" },
+        { "value": "3-4",      "label": "Portrait tall (3:4)" },
+        { "value": "4-3",      "label": "Landscape (4:3)" },
+        { "value": "16-9",     "label": "Widescreen (16:9)" },
+        { "value": "2-1",      "label": "Panoramic (2:1)" }
+      ]
     },
     {
       "type": "header",
@@ -405,6 +508,17 @@
       "label": "Image border radius",
       "info": "Rounds the corners of the image.",
       "default": 0
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 900,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Section width",
+      "info": "Maximum width of the image and text container.",
+      "default": 1600
     },
     {
       "type": "range",
